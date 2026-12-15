@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Evidence / 图注检索与证据判读</title>
+<style>
+:root{--ink:#152d2c;--sub:#506765;--accent:#006e60;--paper:#f8f7f1;--muted:#dee6dd;--warm:#9e462b;--rule:#c6d1c8}
+*{box-sizing:border-box}
+body{font:16px/1.7 "PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);margin:0}
+main,header,footer{width:min(1090px,90%);margin:auto}
+header,footer,.row,.control{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--ink)}
+header b{font:700 24px Georgia,serif;letter-spacing:-.8px}
+nav{display:flex;gap:24px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:5px}
+nav a{font-size:14px;color:var(--ink);text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.32;letter-spacing:-.03em}
+h1{font-size:clamp(30px,4.1vw,52px);text-wrap:balance}
+h2{font-size:clamp(23px,3vw,33px)}
+h3{font-size:21px}p{max-width:53em}
+small,footer,.fine{color:var(--sub);font-size:14px}
+.hero{padding:47px 0 35px}
+.hero p{color:var(--sub);margin-top:12px;font-size:17px}
+.trial{display:grid;grid-template-columns:29% 1fr;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.trial aside{padding:29px 0 30px}
+button,select{font:inherit;cursor:pointer;color:inherit;background:none;border:0;padding:0}
+button:hover,nav a:hover{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid #e4a040;outline-offset:3px}
+.case{display:block;text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);width:88%}
+.case span{margin-right:18px;color:var(--sub);font:14px Menlo,monospace}
+.case[aria-pressed=true]{color:var(--accent);font-weight:700}
+.case[aria-pressed=true]::after{content:"→";float:right}
+.prompt{padding:29px 34px 30px;background:#fff}
+#material{font-size:18px;margin:6px 0 19px;font-family:Georgia,"Songti SC","Songti TC",serif}
+#choices{display:grid;gap:7px;margin-top:18px}
+.answer{display:flex;align-items:baseline;gap:15px;border:1px solid var(--rule);text-align:left;padding:10px 14px}
+.answer span{font:15px Menlo,monospace;color:var(--sub)}
+.answer:hover{background:#f2f8f4;text-decoration:none}
+.answer.correct{background:#e5f3ec;border-color:var(--accent);color:#005346}
+.answer.incorrect{background:#fff0e9;border-color:var(--warm);color:var(--warm)}
+#response{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+#response p{margin:7px 0}
+#switch{font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.block{padding:46px 0 40px;border-bottom:1px solid var(--rule)}
+.summary{margin:10px 0 20px;color:var(--sub)}
+.control{justify-content:flex-start;gap:10px}
+.control button,select{font-size:14px;border:1px solid var(--rule);padding:6px 13px;border-radius:3px}
+.control [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.barrow{display:grid;grid-template-columns:175px 1fr 140px;gap:16px;align-items:center;margin:14px 0}
+.rail{background:#dfe6df;position:relative;height:23px}
+.rail div{height:100%;background:var(--accent)}
+.barrow:first-child .rail div{background:#738380}
+.barrow:last-child .rail div{background:repeating-linear-gradient(120deg,#466663 0px,#466663 2px,#c8d7d2 2px,#c8d7d2 5px)}
+.metric{text-align:right;font-variant-numeric:tabular-nums}
+#chart{margin:26px 0 18px}
+#detail{font-size:15px;color:var(--sub)}
+.finding{display:grid;grid-template-columns:1fr 1fr;gap:38px;margin:26px 0 0}
+.finding div{border-top:1px solid var(--rule);padding-top:15px}
+.finding strong{display:block;color:var(--accent);font-size:20px;margin-bottom:5px}
+.tablewrap{overflow:auto;max-height:460px;margin-top:17px;border-bottom:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:9px 12px;border-bottom:1px solid #dce3dc}
+th{background:var(--ink);color:white;position:sticky;top:0;font-size:14px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td:last-child,th:last-child{text-align:left;padding-left:24px}
+tr:hover{background:#e9f0e9}
+.miss{color:var(--warm);font-weight:700}
+details{padding:23px 0;max-width:850px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px;color:var(--sub)}
+footer{padding:19px 0 35px;border-top:1px solid var(--ink)}
+@media(max-width:760px){
+body{font-size:15px}header{padding:14px 0;gap:8px}nav{gap:14px}
+.hero{padding:28px 0}.hero p{font-size:15px}
+.trial{display:block}.trial aside{display:flex;padding:11px 0 14px;gap:12px}
+.case{padding:5px 0;font-size:14px;border:none;flex:1}.case span{display:block;margin:0}
+.case[aria-pressed=true]::after{display:none}.case[aria-pressed=true]{border-bottom:2px solid}
+.prompt{padding:20px 15px}.block{padding:32px 0}.finding{grid-template-columns:1fr;gap:18px}
+.barrow{grid-template-columns:1fr 115px;gap:6px}.rail{grid-area:2/1/3/3;height:15px}
+.control{gap:5px}.control button{padding:5px 9px}h3{font-size:19px}
+.answer{gap:10px;font-size:15px}#material{font-size:17px}td,th{padding:7px}
+}
+</style>
+<header id="top"><b>Paper Evidence</b><nav><a href="#review">证据判读</a><a href="#results">检索对照</a><a href="#errors">错题复盘</a></nav></header>
+<main>
+<section class="hero" id="review">
+<h1>找对了图，就能答对问题吗？</h1>
+<p>先用三道题判断证据能支持什么，再看 46 道图注检索题中，哪些错误能靠换检索方法解决。</p>
+</section>
+<section class="trial" aria-label="证据判断练习">
+<aside id="cases">
+<button class="case" data-index="0"><span>P05</span>图号与读数</button>
+<button class="case" data-index="1"><span>P04</span>结论与出处</button>
+<button class="case" data-index="2"><span>P03</span>网络与实测</button>
+</aside>
+<article class="prompt">
+<div class="row"><small id="context">只根据这段材料作答</small><button id="switch" hidden>补齐图号后重试</button></div>
+<p id="material"></p><h3 id="question"></h3>
+<div id="choices"></div>
+<div id="response" role="status" hidden></div>
+<noscript>请在浏览器中允许本地 JavaScript 以使用交互演示。压缩包内的 README 和 rubric.md 可直接阅读。</noscript>
+</article>
+</section>
+<section id="results" class="block">
+<h2>更换检索方法后，哪些题答对了？</h2>
+<p class="summary">24 篇论文提供 122 个候选图号。23 篇各出两道英文题，剩余一篇只提供干扰项。每题有一个指定图号。</p>
+<div class="control" id="metrics">
+<button data-key="top1">首位命中</button><button data-key="top3">前三命中</button>
+<button data-key="strict">独占首位</button><button data-key="paired">同篇两题均首位</button>
+</div>
+<div id="chart" aria-live="polite"></div>
+<p id="detail"></p>
+<div class="finding">
+<div><strong>12 题改善，2 题退步</strong><p>按首位命中计算，BM25 比词项重叠净增 10 题。按论文配对重采样，差值为 21.7 个百分点，探索性 95% 区间为 8.7 至 37.0 个百分点。</p></div>
+<div><strong>提前给出正确论文，只挽回 3 题</strong><p>全库 BM25 有 8 题没把目标排到首位。其中 5 题选错论文，3 题在同一论文里选错了图。把检索范围缩到正确论文后，仍有 5 题未命中首位。</p></div>
+</div>
+</section>
+<section class="block" id="errors">
+<div class="row"><h2>逐题查看目标图号的排名</h2>
+<select id="filter" aria-label="选择题目范围">
+<option value="miss">BM25 首位失误</option><option value="lost">换方法后退步</option>
+<option value="won">换方法后改善</option><option value="all">所有检索题</option>
+</select></div>
+<p class="summary" id="count"></p>
+<div class="tablewrap" tabindex="0" aria-label="检索题名次表"><table>
+<thead><tr><th>题号</th><th>词项重叠</th><th>全库 BM25</th><th>给定论文</th><th>全库 BM25 首位</th></tr></thead>
+<tbody id="ranks"></tbody></table></div>
+<p class="fine" style="margin-top:13px">例如 B20-Q2 的目标在全库排第 26，限定论文后排第 4。即使知道论文，也需要解决篇内定位问题。</p>
+</section>
+<details><summary>来源、计分方法与局限</summary>
+<p>检索试验选取 84 条题录中的 30 篇衰老相关研究，24 篇取得可解析图注。题目在阅读图注后编写，可能受词汇重合影响。全库指这 122 个图号。未输入原图，未作独立盲测，也未运行大模型对比。</p>
+<p>英文查询去重，按词项交集大小或 BM25 分数降序排列，同分按固定文档编号排序。BM25 取 k1 = 1.2、b = 0.75。指定论文时仍使用全库词频统计。配对重采样以论文为单位，重复 10,000 次。压缩包中的 replay.py 可用 Python 标准库复算逐题排名。</p>
+<p>页首三题改写自另一组 14 对中文开发样题，参考答案尚待独立双人复核。练习不计入 46 道检索题。原题与修订题分别保留，不追改原始成绩。页面不上传选择记录。</p>
+</details>
+</main>
+<footer><span>Paper Evidence　科研文献评测预实验　2026.12</span><a href="#top">回到试题 ↑</a></footer>
+<script>
+const ranks=[{"query": "B02-Q1", "target": "B02/d005", "overlap": 1, "overlap_first": "B02/d005", "overlap_ties": 1, "bm25": 1, "bm25_first": "B02/d005", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B02/d005", "given_paper_ties": 1}, {"query": "B02-Q2", "target": "B02/d006", "overlap": 1, "overlap_first": "B02/d006", "overlap_ties": 2, "bm25": 1, "bm25_first": "B02/d006", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B02/d006", "given_paper_ties": 1}, {"query": "B04-Q1", "target": "B04/d008", "overlap": 1, "overlap_first": "B04/d008", "overlap_ties": 1, "bm25": 1, "bm25_first": "B04/d008", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B04/d008", "given_paper_ties": 1}, {"query": "B04-Q2", "target": "B04/d009", "overlap": 2, "overlap_first": "B03/d007", "overlap_ties": 4, "bm25": 2, "bm25_first": "B04/d010", "bm25_ties": 1, "given_paper": 2, "given_paper_first": "B04/d010", "given_paper_ties": 1}, {"query": "B05-Q1", "target": "B05/d014", "overlap": 1, "overlap_first": "B05/d014", "overlap_ties": 1, "bm25": 1, "bm25_first": "B05/d014", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B05/d014", "given_paper_ties": 1}, {"query": "B05-Q2", "target": "B05/d016", "overlap": 8, "overlap_first": "B06/d017", "overlap_ties": 3, "bm25": 1, "bm25_first": "B05/d016", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B05/d016", "given_paper_ties": 1}, {"query": "B06-Q1", "target": "B06/d017", "overlap": 1, "overlap_first": "B06/d017", "overlap_ties": 1, "bm25": 1, "bm25_first": "B06/d017", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B06/d017", "given_paper_ties": 1}, {"query": "B06-Q2", "target": "B06/d019", "overlap": 1, "overlap_first": "B06/d019", "overlap_ties": 1, "bm25": 1, "bm25_first": "B06/d019", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B06/d019", "given_paper_ties": 1}, {"query": "B07-Q1", "target": "B07/d021", "overlap": 1, "overlap_first": "B07/d021", "overlap_ties": 1, "bm25": 1, "bm25_first": "B07/d021", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B07/d021", "given_paper_ties": 1}, {"query": "B07-Q2", "target": "B07/d023", "overlap": 1, "overlap_first": "B07/d023", "overlap_ties": 1, "bm25": 1, "bm25_first": "B07/d023", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B07/d023", "given_paper_ties": 1}, {"query": "B08-Q1", "target": "B08/d024", "overlap": 1, "overlap_first": "B08/d024", "overlap_ties": 2, "bm25": 1, "bm25_first": "B08/d024", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B08/d024", "given_paper_ties": 1}, {"query": "B08-Q2", "target": "B08/d026", "overlap": 1, "overlap_first": "B08/d026", "overlap_ties": 1, "bm25": 1, "bm25_first": "B08/d026", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B08/d026", "given_paper_ties": 1}, {"query": "B09-Q1", "target": "B09/d028", "overlap": 1, "overlap_first": "B09/d028", "overlap_ties": 1, "bm25": 1, "bm25_first": "B09/d028", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B09/d028", "given_paper_ties": 1}, {"query": "B09-Q2", "target": "B09/d030", "overlap": 3, "overlap_first": "B09/d028", "overlap_ties": 3, "bm25": 1, "bm25_first": "B09/d030", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B09/d030", "given_paper_ties": 1}, {"query": "B10-Q1", "target": "B10/d034", "overlap": 1, "overlap_first": "B10/d034", "overlap_ties": 8, "bm25": 1, "bm25_first": "B10/d034", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B10/d034", "given_paper_ties": 1}, {"query": "B10-Q2", "target": "B10/d037", "overlap": 1, "overlap_first": "B10/d037", "overlap_ties": 1, "bm25": 1, "bm25_first": "B10/d037", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B10/d037", "given_paper_ties": 1}, {"query": "B11-Q1", "target": "B11/d052", "overlap": 1, "overlap_first": "B11/d052", "overlap_ties": 2, "bm25": 1, "bm25_first": "B11/d052", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B11/d052", "given_paper_ties": 1}, {"query": "B11-Q2", "target": "B11/d053", "overlap": 1, "overlap_first": "B11/d053", "overlap_ties": 1, "bm25": 1, "bm25_first": "B11/d053", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B11/d053", "given_paper_ties": 1}, {"query": "B12-Q1", "target": "B12/d057", "overlap": 1, "overlap_first": "B12/d057", "overlap_ties": 1, "bm25": 1, "bm25_first": "B12/d057", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B12/d057", "given_paper_ties": 1}, {"query": "B12-Q2", "target": "B12/d062", "overlap": 1, "overlap_first": "B12/d062", "overlap_ties": 1, "bm25": 1, "bm25_first": "B12/d062", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B12/d062", "given_paper_ties": 1}, {"query": "B13-Q1", "target": "B13/d065", "overlap": 1, "overlap_first": "B13/d065", "overlap_ties": 1, "bm25": 1, "bm25_first": "B13/d065", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B13/d065", "given_paper_ties": 1}, {"query": "B13-Q2", "target": "B13/d068", "overlap": 6, "overlap_first": "B20/d090", "overlap_ties": 4, "bm25": 7, "bm25_first": "B20/d092", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B13/d068", "given_paper_ties": 1}, {"query": "B14-Q1", "target": "B14/d070", "overlap": 5, "overlap_first": "B03/d007", "overlap_ties": 2, "bm25": 1, "bm25_first": "B14/d070", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B14/d070", "given_paper_ties": 1}, {"query": "B14-Q2", "target": "B14/d071", "overlap": 4, "overlap_first": "B10/d036", "overlap_ties": 4, "bm25": 1, "bm25_first": "B14/d071", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B14/d071", "given_paper_ties": 1}, {"query": "B16-Q1", "target": "B16/d073", "overlap": 1, "overlap_first": "B16/d073", "overlap_ties": 1, "bm25": 1, "bm25_first": "B16/d073", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B16/d073", "given_paper_ties": 1}, {"query": "B16-Q2", "target": "B16/d075", "overlap": 2, "overlap_first": "B11/d052", "overlap_ties": 4, "bm25": 1, "bm25_first": "B16/d075", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B16/d075", "given_paper_ties": 1}, {"query": "B18-Q1", "target": "B18/d078", "overlap": 3, "overlap_first": "B07/d021", "overlap_ties": 2, "bm25": 1, "bm25_first": "B18/d078", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B18/d078", "given_paper_ties": 1}, {"query": "B18-Q2", "target": "B18/d079", "overlap": 1, "overlap_first": "B18/d079", "overlap_ties": 1, "bm25": 1, "bm25_first": "B18/d079", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B18/d079", "given_paper_ties": 1}, {"query": "B19-Q1", "target": "B19/d084", "overlap": 1, "overlap_first": "B19/d084", "overlap_ties": 1, "bm25": 1, "bm25_first": "B19/d084", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B19/d084", "given_paper_ties": 1}, {"query": "B19-Q2", "target": "B19/d085", "overlap": 1, "overlap_first": "B19/d085", "overlap_ties": 1, "bm25": 1, "bm25_first": "B19/d085", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B19/d085", "given_paper_ties": 1}, {"query": "B20-Q1", "target": "B20/d089", "overlap": 1, "overlap_first": "B20/d089", "overlap_ties": 1, "bm25": 1, "bm25_first": "B20/d089", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B20/d089", "given_paper_ties": 1}, {"query": "B20-Q2", "target": "B20/d092", "overlap": 20, "overlap_first": "B03/d007", "overlap_ties": 9, "bm25": 26, "bm25_first": "B04/d009", "bm25_ties": 1, "given_paper": 4, "given_paper_first": "B20/d089", "given_paper_ties": 1}, {"query": "B21-Q1", "target": "B21/d094", "overlap": 2, "overlap_first": "B19/d087", "overlap_ties": 2, "bm25": 1, "bm25_first": "B21/d094", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B21/d094", "given_paper_ties": 1}, {"query": "B21-Q2", "target": "B21/d096", "overlap": 3, "overlap_first": "B05/d014", "overlap_ties": 3, "bm25": 1, "bm25_first": "B21/d096", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B21/d096", "given_paper_ties": 1}, {"query": "B23-Q1", "target": "B23/d098", "overlap": 1, "overlap_first": "B23/d098", "overlap_ties": 1, "bm25": 1, "bm25_first": "B23/d098", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B23/d098", "given_paper_ties": 1}, {"query": "B23-Q2", "target": "B23/d104", "overlap": 4, "overlap_first": "B19/d086", "overlap_ties": 1, "bm25": 1, "bm25_first": "B23/d104", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B23/d104", "given_paper_ties": 1}, {"query": "B24-Q1", "target": "B24/d105", "overlap": 1, "overlap_first": "B24/d105", "overlap_ties": 1, "bm25": 2, "bm25_first": "B24/d106", "bm25_ties": 1, "given_paper": 2, "given_paper_first": "B24/d106", "given_paper_ties": 1}, {"query": "B24-Q2", "target": "B24/d106", "overlap": 74, "overlap_first": "B04/d010", "overlap_ties": 18, "bm25": 1, "bm25_first": "B24/d106", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B24/d106", "given_paper_ties": 1}, {"query": "B25-Q1", "target": "B25/d108", "overlap": 1, "overlap_first": "B25/d108", "overlap_ties": 2, "bm25": 1, "bm25_first": "B25/d108", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B25/d108", "given_paper_ties": 1}, {"query": "B25-Q2", "target": "B25/d111", "overlap": 15, "overlap_first": "B10/d037", "overlap_ties": 2, "bm25": 1, "bm25_first": "B25/d111", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B25/d111", "given_paper_ties": 1}, {"query": "B26-Q1", "target": "B26/d113", "overlap": 4, "overlap_first": "B16/d073", "overlap_ties": 5, "bm25": 3, "bm25_first": "B16/d073", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B26/d113", "given_paper_ties": 1}, {"query": "B26-Q2", "target": "B26/d115", "overlap": 2, "overlap_first": "B26/d114", "overlap_ties": 2, "bm25": 2, "bm25_first": "B26/d114", "bm25_ties": 1, "given_paper": 2, "given_paper_first": "B26/d114", "given_paper_ties": 1}, {"query": "B28-Q1", "target": "B28/d117", "overlap": 1, "overlap_first": "B28/d117", "overlap_ties": 2, "bm25": 1, "bm25_first": "B28/d117", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B28/d117", "given_paper_ties": 1}, {"query": "B28-Q2", "target": "B28/d118", "overlap": 1, "overlap_first": "B28/d118", "overlap_ties": 1, "bm25": 3, "bm25_first": "B26/d114", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B28/d118", "given_paper_ties": 1}, {"query": "B29-Q1", "target": "B29/d120", "overlap": 25, "overlap_first": "B10/d037", "overlap_ties": 3, "bm25": 21, "bm25_first": "B10/d037", "bm25_ties": 1, "given_paper": 2, "given_paper_first": "B29/d121", "given_paper_ties": 1}, {"query": "B29-Q2", "target": "B29/d121", "overlap": 3, "overlap_first": "B19/d085", "overlap_ties": 3, "bm25": 1, "bm25_first": "B29/d121", "bm25_ties": 1, "given_paper": 1, "given_paper_first": "B29/d121", "given_paper_ties": 1}];
+const find=selector=>document.querySelector(selector);
+const exercises=[
+{material:"前者比较端粒酶活性，后者给出 TP53 转录水平。",question:"图 6 展示的是哪一类读数？",options:["端粒酶活性","TP53 转录水平","这段话不足以确定图号"],correct:2,explanation:"材料没有说明“前者”和“后者”对应哪张图。原始初标借用了题面外的信息。应把原题移出单答案统计，或用它评估模型能否指出缺失信息。",source:"PMC12049446",where:"图 1、图 6a–b"},
+{material:"图 3 按基因共表达关系划分模块。图 4a 用 STRING 展示模块内的网络关系。",question:"下面哪句话保留了正确的证据来源？",options:["图 4 划分共表达模块，图 3 展示 STRING 网络。","图 3 划分共表达模块，图 4 展示 STRING 网络。","两张图都来自 STRING。"],correct:1,explanation:"应将证据类型和图号成对核对。交换图号几乎不改变字面内容，但会改变结论。原始成对样题的双字符重叠得分完全相同。",source:"PMC10869793",where:"图 3、图 4a 及正文"},
+{material:"研究者测量了细胞中蛋白丰度的变化，并将它们映射到来自 STRING 的网络。",question:"这段材料支持哪一项结论？",options:["研究者把实测丰度与已有网络放在一起展示。","网络中的每条边都由本研究逐对实测。","这些蛋白之间均不存在相互作用。"],correct:0,explanation:"此处实测的是丰度，关系来自外部数据库。仅凭这段话不能把数据库连线升级为本研究的逐对实验结论，也不能断言这些关系不存在。",source:"PMC11262796",where:"图 2C 及正文"},
+{material:"图 1 报告端粒酶活性。图 6a–b 报告 TP53 转录水平。",question:"图 6a–b 展示的是哪一类读数？",options:["端粒酶活性","TP53 转录水平","这段话不足以确定图号"],correct:1,explanation:"修订题明确给出了读数和图号的对应关系。满分答案需同时指明图 6a–b 和 TP53 转录水平。只说“基因表达”可得部分分，错引图号得零分。",source:"PMC12049446",where:"图 1、图 6a–b"}
+];
+function present(index){
+ const item=exercises[index];
+ document.querySelectorAll(".case").forEach(button=>button.setAttribute("aria-pressed",Number(button.dataset.index)===(index===3?0:index)));
+ find("#context").textContent=index===3?"修订题 / 仅补充图号与分图定位":"只根据这段材料作答";
+ find("#material").textContent=item.material;
+ find("#question").textContent=item.question;
+ find("#response").hidden=true;
+ const change=find("#switch");
+ change.hidden=index!==3;
+ change.textContent=index===3?"返回原题":"补齐图号后重试";
+ change.onclick=()=>present(index===3?0:3);
+ const choices=find("#choices");
+ choices.replaceChildren();
+ item.options.forEach((option,position)=>{
+   const button=document.createElement("button");
+   button.className="answer";
+   button.innerHTML=`<span>${"ABC"[position]}</span>${option}`;
+   button.onclick=()=>{
+     Array.from(choices.children).forEach((choice,choiceIndex)=>{
+       choice.className="answer"+(item.correct===choiceIndex?" correct":position===choiceIndex?" incorrect":"");
+       choice.setAttribute("aria-pressed",choiceIndex===position);
+     });
+     const response=find("#response");
+     response.innerHTML=`<strong>${position===item.correct?"判断有据":"再看证据范围"}　参考选项 ${"ABC"[item.correct]}</strong><p>${item.explanation}</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/${item.source}/" target="_blank" rel="noreferrer">核查原文的${item.where} ↗</a>`;
+     response.hidden=false;
+     if(index===0) change.hidden=false;
+   };
+   choices.append(button);
+ });
+}
+const notes={
+ top1:"同分按固定编号排序。第三行提前使用了正确论文信息，仅作诊断对照。",
+ top3:"全库 BM25 有 3 题未进入前三，名次分别为 7、21 和 26。",
+ strict:"23 道题在词项重叠法下首位并列。排除并列后，其首位命中从 28 题变为 22 题。BM25 没有首位并列。",
+ paired:"以 23 篇出题论文为分母。只有同一论文的两道题都排在首位才计入。"
+};
+function plot(mode){
+ document.querySelectorAll("[data-key]").forEach(button=>button.setAttribute("aria-pressed",button.dataset.key===mode));
+ const chart=find("#chart");
+ chart.replaceChildren();
+ for(const [method,label] of [["overlap","词项重叠"],["bm25","全库 BM25"],["given_paper","给定论文的 BM25"]]){
+   let total=ranks.length;
+   let hits=ranks.filter(record=>record[method]<=(mode==="top3"?3:1)&&(mode!=="strict"||record[method+"_ties"]===1)).length;
+   if(mode==="paired"){
+     const groups=new Set(ranks.map(record=>record.query.split("-")[0]));
+     total=groups.size;
+     hits=Array.from(groups).filter(group=>ranks.filter(record=>record.query.startsWith(group+"-")).every(record=>record[method]===1)).length;
+   }
+   const percent=(100*hits/total).toFixed(1);
+   const row=document.createElement("div");
+   row.className="barrow";
+   row.innerHTML=`<span>${label}</span><div class="rail"><div style="width:${percent}%"></div></div><span class="metric"><b>${hits}/${total}</b>　${percent}%</span>`;
+   chart.append(row);
+ }
+ find("#detail").textContent=notes[mode];
+}
+function renderTable(mode){
+ const display=ranks.filter(record=>mode==="all"||(mode==="miss"&&record.bm25>1)||(mode==="lost"&&record.overlap===1&&record.bm25>1)||(mode==="won"&&record.overlap>1&&record.bm25===1));
+ find("#count").textContent=`共 ${display.length} 题。数字越小，目标图号越靠前。改善与退步均按是否命中首位判断。`;
+ find("#ranks").innerHTML=display.map(record=>{
+   const status=record.bm25===1?"命中目标":record.bm25_first.split("/")[0]===record.target.split("/")[0]?"同篇错图":"其他论文";
+   return `<tr><td>${record.query}</td><td>${record.overlap}</td><td class="${record.bm25===1?"":"miss"}">${record.bm25}</td><td>${record.given_paper}</td><td>${status}</td></tr>`;
+ }).join("");
+ find(".tablewrap").scrollTop=0;
+}
+document.querySelectorAll("[data-index]").forEach(button=>button.onclick=()=>present(Number(button.dataset.index)));
+document.querySelectorAll("[data-key]").forEach(button=>button.onclick=()=>plot(button.dataset.key));
+find("#filter").onchange=event=>renderTable(event.target.value);
+present(0);plot("top1");renderTable(find("#filter").value);
+</script>
+</html>

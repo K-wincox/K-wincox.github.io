@@ -1,0 +1,37 @@
+{
+  "overlap": {
+    "top1": 28,
+    "top3": 36,
+    "strict_top1": 22,
+    "ties_at_first": 23,
+    "both_top1": 9
+  },
+  "bm25": {
+    "top1": 38,
+    "top3": 43,
+    "strict_top1": 38,
+    "ties_at_first": 0,
+    "both_top1": 16
+  },
+  "given_paper": {
+    "top1": 41,
+    "top3": 45,
+    "strict_top1": 41,
+    "ties_at_first": 0,
+    "both_top1": 18
+  },
+  "top1_change": {
+    "gains": 12,
+    "losses": 2,
+    "percentage_points": 21.7,
+    "paired_bootstrap_95_pp": [
+      8.7,
+      37.0
+    ]
+  },
+  "bm25_misses": {
+    "other_paper": 5,
+    "same_paper": 3,
+    "fixed_by_given_paper": 3
+  }
+}

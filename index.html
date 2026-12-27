@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="孔维康（Weikang Kong）— 北京协和医学院与昌平实验室联合培养病原生物学直博生，关注 AI4Bio、多模态蛋白设计与科学评测，持续构建 22 个独立项目。">
+  <meta name="description" content="孔维康（Weikang Kong）— 北京协和医学院与昌平实验室联合培养病原生物学直博生，关注 AI4Bio、多模态蛋白设计与科学评测。">
   <meta property="og:title" content="孔维康 · Weikang Kong — AI4Science & Protein Design">
   <meta property="og:description" content="从湿实验台到多模态模型，把生物学问题变成可验证的计算。">
   <title>孔维康 · Weikang Kong — AI4Science & Protein Design</title>
@@ -43,10 +43,6 @@
     .focus-list{list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:0;margin:31px 0 0}
     .focus-list li{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;color:var(--muted);background:rgba(255,255,255,.3)}
     .focus-list li::before{content:"/ ";color:var(--teal);font-family:var(--mono)}
-    .proof-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:650px;margin:27px 0 0;padding-top:17px;border-top:1px solid var(--line)}
-    .proof-strip div{display:flex;align-items:baseline;gap:6px}
-    .proof-strip strong{font:700 24px/1 var(--serif);letter-spacing:-.03em;color:var(--teal)}
-    .proof-strip span{font-size:11.5px;line-height:1.45;color:var(--muted)}
     .hero-side{display:flex;justify-content:center}
     .portrait-card{width:min(100%,292px);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px;box-shadow:16px 16px 0 #e6ece5;position:relative;transform:rotate(2deg);transition:transform .3s}
     .portrait-card:hover{transform:rotate(0)}
@@ -97,11 +93,6 @@
     .project-link{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;text-decoration:none;margin-top:15px;color:var(--teal)}
     .project-link:hover{text-decoration:underline;text-underline-offset:4px}
     .project-note{font:10.5px var(--mono);color:var(--muted);margin-top:15px}
-    .atlas-banner{display:flex;align-items:center;justify-content:space-between;gap:26px;margin-top:19px;padding:25px 28px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(120deg,#ebf4ef,#fffefa)}
-    .atlas-banner h3{font:700 27px/1.25 var(--serif);letter-spacing:-.03em;margin:5px 0 6px}
-    .atlas-banner p{margin:0;color:var(--muted);font-size:13.2px;line-height:1.7;max-width:620px}
-    .atlas-kicker{font:600 10.5px var(--mono);letter-spacing:.12em;color:var(--teal);text-transform:uppercase}
-    .atlas-actions{display:flex;gap:9px;flex-wrap:wrap;flex-shrink:0}
     .toolbox-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 45px;border-top:1px solid var(--line);padding-top:10px}
     .tool-group{border-bottom:1px solid var(--line);padding:18px 0 20px}
     .tool-group h3{font:600 11px var(--mono);letter-spacing:.1em;color:var(--teal);margin:0 0 9px;text-transform:uppercase}
@@ -122,14 +113,13 @@
       .section{padding-top:53px}.section-head{grid-template-columns:1fr;gap:5px}.kicker{padding-top:0}
       .about-grid{grid-template-columns:1fr;gap:27px}
       .filters{margin-left:0}.project-grid{grid-template-columns:repeat(2,1fr)}
-      .atlas-banner{align-items:flex-start;flex-direction:column}
       .closing{align-items:flex-start;flex-direction:column}
     }
     @media (max-width:560px){
       .wrap{width:min(100% - 36px,1120px)}.nav{min-height:62px;gap:12px}.brand small{display:none}.brand{font-size:14px}.brand-mark{width:31px;height:31px}
       nav{gap:13px}nav a{font-size:12px}.btn.small{padding:7px 10px;font-size:11px}.btn.small span{display:none}
       h1{font-size:39px}.lead{font-size:15px}.sub{font-size:13px}.cta-row{gap:8px}.btn{padding:10px 14px;font-size:12px}
-      .focus-list{gap:6px}.focus-list li{font-size:11px}.proof-strip{grid-template-columns:repeat(2,1fr)}.portrait-card{width:220px}.project-grid{grid-template-columns:1fr;gap:13px}
+      .focus-list{gap:6px}.focus-list li{font-size:11px}.portrait-card{width:220px}.project-grid{grid-template-columns:1fr;gap:13px}
       .project-visual{height:125px}.project h3{font-size:25px}.toolbox-grid{grid-template-columns:1fr}.about-copy p{font-size:14.5px}
       .closing{padding:28px 0}.footer{font-size:10px;gap:9px}.footer-links{gap:13px}
     }
@@ -164,19 +154,12 @@
         <div class="cta-row">
           <a class="btn primary" href="#work">看看我在做什么 <span>↓</span></a>
           <a class="btn ghost" href="paper-evidence/">打开 Paper Evidence <span>↗</span></a>
-          <a class="btn ghost" href="projects/">22 个项目全景 <span>↗</span></a>
         </div>
         <ul class="focus-list" aria-label="研究关键词">
           <li>未知病原受体发现</li>
           <li>多模态蛋白设计</li>
           <li>科学评测与数据质控</li>
         </ul>
-        <div class="proof-strip" aria-label="项目概览">
-          <div><strong>22</strong><span>独立项目主线</span></div>
-          <div><strong>10</strong><span>AI4Bio 与科研软件</span></div>
-          <div><strong>4</strong><span>Agent 与基础设施</span></div>
-          <div><strong>8</strong><span>应用与产品工程</span></div>
-        </div>
       </div>
       <aside class="hero-side">
         <div class="portrait-card">
@@ -197,12 +180,12 @@
         <div class="about-copy">
           <p>我是北京协和医学院与昌平实验室联合培养的病原生物学直博生。目前在做的研究围绕<strong>未知病原受体发现</strong>和<strong>多模态蛋白质设计</strong>展开：一端连接湿实验中的引物、PCR 与测序验证，另一端连接蛋白质序列、结构和功能注释的计算分析。</p>
           <p>我也在做<strong>面向大模型的生物医学评测</strong>。最近一项预实验从 122 个论文图号出发，构建了 46 道证据定位题和 14 组证据判读题，并分析词项匹配、题目偏差与参考答案质量问题。</p>
-          <p>除了研究本身，我习惯把日常重复的事情做成工具。我持续维护 <strong>22 个独立项目</strong>：从湿实验移动工作台、可复用的生信工作流，到会记住上下文的 AI 工作系统和帮你决定今天穿什么的小项目。</p>
+          <p>除了研究本身，我习惯把日常重复的事情做成工具，让科研里的步骤更可复用、更可追溯，也更顺手。</p>
         </div>
         <div class="now-box">
           <h3>Now / 目前在做什么</h3>
           <div class="now-item"><div><b>未知病原受体发现</b>序列、结构与实验证据交叉验证</div></div>
-          <div class="now-item"><div><b>多模态蛋白质设计</b>ProtTeX / Prompteina 适配训练与误差分析</div></div>
+          <div class="now-item"><div><b>多模态蛋白质设计</b>序列、结构与功能的联合建模</div></div>
           <div class="now-item"><div><b>科学评测与数据质控</b>让模型的答案有据可查，让评分标准说得清</div></div>
           <p class="now-foot">ALWAYS CURIOUS · ALWAYS BUILDING</p>
         </div>
@@ -212,13 +195,12 @@
     <section class="wrap section reveal" id="work">
       <div class="section-head">
         <span class="kicker">02 / Selected work</span>
-        <div><h2>我在搭什么</h2><p class="section-intro">从 22 个独立项目里挑出的 6 个切片：研究、科研工具，以及一些让生活更有趣的小实验。</p></div>
+        <div><h2>我在搭什么</h2><p class="section-intro">一些已经可以公开查看的演示、工具，以及正在推进的研究方向。</p></div>
       </div>
       <div class="filters" role="group" aria-label="筛选项目">
         <button class="filter" data-filter="all" aria-pressed="true">全部项目</button>
         <button class="filter" data-filter="research" aria-pressed="false">研究</button>
         <button class="filter" data-filter="tools" aria-pressed="false">日常工具</button>
-        <button class="filter" data-filter="fun" aria-pressed="false">有趣项目</button>
       </div>
       <div class="project-grid" id="project-grid">
         <article class="project" data-categories="research tools">
@@ -259,28 +241,6 @@
           </div>
         </article>
 
-        <article class="project" data-categories="tools">
-          <div class="project-visual">
-            <svg viewBox="0 0 360 112" role="img" aria-label="BioWorkflowHub 工作流节点图">
-              <rect width="360" height="112" fill="#edf1e8"/>
-              <path d="M82 56h47M177 56h34M163 42l17 14-17 14M127 42l18 14-18 14" fill="none" stroke="#628d81" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="65" cy="56" r="17" fill="#173b43"/><path d="M57 56h16M65 48v16" stroke="#a6d6c8" stroke-width="3" stroke-linecap="round"/>
-              <rect x="129" y="33" width="48" height="46" rx="8" fill="#087366"/><path d="M145 46h16M145 55h16M145 64h10" stroke="#d9f0e8" stroke-width="3" stroke-linecap="round"/>
-              <rect x="211" y="24" width="85" height="24" rx="6" fill="#fff" stroke="#bfd4c9"/><rect x="223" y="33" width="47" height="5" rx="2" fill="#8dafaa"/>
-              <rect x="211" y="60" width="85" height="24" rx="6" fill="#fff" stroke="#bfd4c9"/><rect x="223" y="69" width="32" height="5" rx="2" fill="#8dafaa"/><circle cx="284" cy="72" r="4" fill="#d77842"/>
-              <path d="M224 81v10h40V81" fill="none" stroke="#628d81" stroke-width="2" stroke-dasharray="4 4"/>
-            </svg>
-            <span class="visual-label">BUILDING</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta"><span>Daily Tools</span><span class="project-status">持续打磨中</span></div>
-            <h3>BioWorkflowHub</h3>
-            <p>把常用生信工具变成可复用、可追踪的工作流：统一注册表、版本记录、运行日志、告警与结果清单，让每次分析更有据可查。</p>
-            <div class="tags"><span>Python</span><span>Snakemake</span><span>Workflow</span><span>Reproducibility</span></div>
-            <span class="project-note">正在打磨 · 欢迎交流</span>
-          </div>
-        </article>
-
         <article class="project" data-categories="research">
           <div class="project-visual">
             <svg viewBox="0 0 360 112" role="img" aria-label="蛋白质结构抽象图形">
@@ -293,64 +253,13 @@
             <span class="visual-label">RESEARCH</span>
           </div>
           <div class="project-body">
-            <div class="project-meta"><span>Protein Design</span><span class="project-status">研究项目</span></div>
-            <h3>ProteinDesign</h3>
-            <p>多模态蛋白质数据审计与结构模型评估：核对 307,536 条序列–结构–功能记录，审查同源泄漏，并训练 ProtTeX / Prompteina 适配器。</p>
-            <div class="tags"><span>PyTorch</span><span>ProtTeX</span><span>AlphaFold 3</span><span>MMseqs2</span></div>
-            <span class="project-note">研究记录 · 整理中</span>
+            <div class="project-meta"><span>Research Directions</span><span class="project-status">部分课题暂不公开</span></div>
+            <h3>AI4Bio Research</h3>
+            <p>围绕未知病原受体发现、多模态蛋白质设计与科学评测，关注如何把真实科研问题变成可验证的数据、模型与实验闭环。</p>
+            <div class="tags"><span>Receptor Discovery</span><span>Protein Design</span><span>Scientific Evaluation</span><span>Evidence</span></div>
+            <span class="project-note">研究进行中 · 更多内容欢迎交流</span>
           </div>
         </article>
-
-        <article class="project" data-categories="fun">
-          <div class="project-visual">
-            <svg viewBox="0 0 360 112" role="img" aria-label="Kawen OS 记忆网络图形">
-              <rect width="360" height="112" fill="#e9e7f1"/>
-              <circle cx="180" cy="56" r="43" fill="none" stroke="#a5a0ba" stroke-width="1.5" stroke-dasharray="4 5"/>
-              <path d="M180 56L103 30M180 56l82-18M180 56l-63 36M180 56l75 31" stroke="#8983a8" stroke-width="2"/>
-              <circle cx="180" cy="56" r="21" fill="#34636a"/><path d="M171 56h18M180 47v18" stroke="#d7ebe5" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="103" cy="30" r="11" fill="#c38f66"/><circle cx="262" cy="38" r="8" fill="#7c9d92"/><circle cx="117" cy="92" r="8" fill="#7c9d92"/><circle cx="255" cy="87" r="12" fill="#c38f66"/>
-            </svg>
-            <span class="visual-label">PROTOTYPE</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta"><span>Personal AI</span><span class="project-status">原型</span></div>
-            <h3>Kawen OS</h3>
-            <p>一个围绕长期记忆、日常规划与项目执行展开的个人 AI 工作台构想：把散落的资料按主题组织起来，让任务可以续接，让来源可以追溯。</p>
-            <div class="tags"><span>TypeScript</span><span>SQLite</span><span>Memory</span><span>Agents</span></div>
-            <span class="project-note">想法与原型 · 持续探索</span>
-          </div>
-        </article>
-
-        <article class="project" data-categories="fun">
-          <div class="project-visual">
-            <svg viewBox="0 0 360 112" role="img" aria-label="MagicMirror 衣橱配色图形">
-              <rect width="360" height="112" fill="#f0ece5"/>
-              <rect x="56" y="23" width="70" height="67" rx="7" fill="#203b44"/><path d="M91 35l26 15-8 35H73l-8-35z" fill="#d6aa7a"/><path d="M86 35l5 11 5-11" fill="none" stroke="#f4e1c9" stroke-width="2"/>
-              <circle cx="175" cy="56" r="28" fill="#9fbcaf"/><path d="M162 63c10-20 16-20 26 0" fill="none" stroke="#edf6f1" stroke-width="3"/>
-              <rect x="231" y="26" width="32" height="56" rx="16" fill="#d98d64"/><rect x="273" y="40" width="32" height="48" rx="9" fill="#f1e6d2" stroke="#d5c3a5"/>
-              <path d="M51 99h262" stroke="#d4c9ba" stroke-width="1"/><circle cx="289" cy="64" r="5" fill="#d98d64"/>
-            </svg>
-            <span class="visual-label">SIDE PROJECT</span>
-          </div>
-          <div class="project-body">
-            <div class="project-meta"><span>Playful Experiments</span><span class="project-status">业余项目</span></div>
-            <h3>MagicMirror</h3>
-            <p>一个多端 AI 数字衣橱与穿搭推荐项目：用衣物图片、天气、场景和历史反馈生成搭配建议，让日常选择也有一点“可量化的乐趣”。</p>
-            <div class="tags"><span>SwiftUI</span><span>Flutter</span><span>Go</span><span>Recommendation</span></div>
-            <span class="project-note">业余实验 · 探索中</span>
-          </div>
-        </article>
-      </div>
-      <div class="atlas-banner reveal">
-        <div>
-          <span class="atlas-kicker">Full Project Atlas · 2026.12</span>
-          <h3>22 个项目，按三条主线展开。</h3>
-          <p>10 个 AI4Bio 与科研软件、4 个 Agent 与科研基础设施、8 个应用与产品工程。主页只放精选切片，完整地图按独立主线去重，并标注哪些已经公开、哪些仍是私有或本地构建。</p>
-        </div>
-        <div class="atlas-actions">
-          <a class="btn primary" href="projects/">打开项目全景 <span>↗</span></a>
-          <a class="btn ghost" href="https://github.com/K-wincox/K-wincox/blob/main/PROJECTS.md" target="_blank" rel="noopener">GitHub 清单 <span>↗</span></a>
-        </div>
       </div>
     </section>
 
@@ -366,7 +275,7 @@
         </div>
         <div class="tool-group">
           <h3>Protein & Structural Biology</h3>
-          <p><span>AlphaFold 3</span><span>ESMFold2</span><span>ProteinMPNN</span><span>RFdiffusion3</span><span>ProtTeX / Prompteina</span><span>PyMOL</span><span>PDB / UniProt</span></p>
+          <p><span>AlphaFold 3</span><span>ESMFold2</span><span>ProteinMPNN</span><span>RFdiffusion3</span><span>PyMOL</span><span>PDB / UniProt</span></p>
         </div>
         <div class="tool-group">
           <h3>Bioinformatics & Workflow</h3>
@@ -389,7 +298,6 @@
     <span>© 2026 Weikang Kong · 孔维康</span>
     <div class="footer-links">
       <a href="https://github.com/K-wincox" target="_blank" rel="noopener">GitHub</a>
-      <a href="projects/">22 个项目</a>
       <a href="paper-evidence/">Paper Evidence</a>
       <a href="https://github.com/K-wincox/LabBuddy" target="_blank" rel="noopener">LabBuddy</a>
     </div>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="孔维康的项目全景：22 个独立项目，覆盖 AI4Bio、科研软件、Agent 基础设施与产品工程。">
+  <title>项目全景 · Weikang Kong — 22 Projects</title>
+  <style>
+    :root{--ink:#142d2f;--muted:#587071;--paper:#f6f5ef;--card:#fffefa;--line:#d5dfd8;--teal:#087366;--teal-dark:#07564e;--navy:#19343d;--mint:#e6f2ed;--warm:#d77842;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--serif:"Songti SC","STSong","Noto Serif CJK SC",Georgia,"Times New Roman",serif}
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    .wrap{width:min(1160px,90%);margin:0 auto}
+    .top{border-bottom:1px solid rgba(20,45,47,.12);background:rgba(246,245,239,.93);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
+    .nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em;flex-shrink:0;white-space:nowrap}
+    .brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:var(--paper);font:700 11px var(--mono)}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.1em}
+    .nav-actions{display:flex;align-items:center;gap:18px;font-size:13px}
+    .nav-actions a{text-decoration:none;color:var(--muted);white-space:nowrap} .nav-actions a:hover{color:var(--teal)}
+    .hero{padding:68px 0 40px;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:end}
+    .eyebrow{margin:0 0 16px;font:600 11px var(--mono);letter-spacing:.14em;color:var(--teal);text-transform:uppercase}
+    h1{font:700 clamp(34px,4.7vw,58px)/1.18 var(--serif);letter-spacing:-.045em;margin:0}
+    h1 em{display:block;color:var(--teal);font-style:normal}
+    .lead{font-size:15.5px;color:#365254;max-width:720px;margin:22px 0 0}
+    .note-box{background:var(--navy);color:#e8f1ee;border-radius:8px;padding:20px 22px;font-size:12.5px;line-height:1.8}
+    .note-box b{display:block;color:#fff;font-size:13px;margin-bottom:4px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:5px 0 35px}
+    .stat{padding:18px 5px 19px;border-right:1px solid var(--line)}
+    .stat:last-child{border-right:0}
+    .stat strong{display:block;font:700 29px/1 var(--serif);color:var(--teal);letter-spacing:-.03em}
+    .stat span{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+    .toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 19px}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filter{border:1px solid var(--line);background:transparent;color:var(--muted);padding:6px 14px;border-radius:999px;font:inherit;font-size:12.5px;cursor:pointer}
+    .filter[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .count{font:11px var(--mono);color:var(--muted);letter-spacing:.02em}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:24px}
+    .project-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:19px 19px 17px;min-height:100%;transition:transform .22s,border-color .22s,box-shadow .22s}
+    .project-card:hover{transform:translateY(-3px);border-color:#a9c6bc;box-shadow:0 12px 24px rgba(20,45,47,.07)}
+    .project-card[hidden]{display:none}
+    .card-top{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+    .project-num{font:600 11px var(--mono);color:var(--muted)}
+    .track-label{font:600 10px var(--mono);letter-spacing:.04em;padding:3px 7px;border-radius:4px;background:var(--mint);color:var(--teal)}
+    .track-label.infra{background:#e8edf3;color:#35536d}
+    .track-label.product{background:#f7ece3;color:#9a5c32}
+    .status{margin-left:auto;color:var(--muted);font-size:10.5px;white-space:nowrap}
+    .project-card h2{font:700 24px/1.2 var(--serif);letter-spacing:-.03em;margin:0 0 4px}
+    .subtitle{margin:0 0 10px;color:var(--teal);font-size:12.5px;font-weight:650}
+    .summary{margin:0 0 14px;color:#486365;font-size:13.3px;line-height:1.75;flex-grow:1}
+    .metrics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    .metric{font:10.5px var(--mono);background:#edf4f0;color:#375a58;padding:4px 7px;border-radius:4px}
+    .tags{display:flex;flex-wrap:wrap;gap:5px}
+    .tags span{font:10px var(--mono);color:var(--muted);border:1px solid #dbe4de;padding:2px 6px;border-radius:3px}
+    .card-foot{border-top:1px solid #e5ebe6;margin-top:15px;padding-top:11px}
+    .project-link{font-size:12.5px;font-weight:650;color:var(--teal);text-decoration:none}
+    .project-link:hover{text-decoration:underline;text-underline-offset:3px}
+    .project-note{font:10.5px var(--mono);color:var(--muted)}
+    .rules{margin:26px 0 0;border-top:1px solid var(--line);padding:25px 0 28px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .rules h2{font:700 24px/1.3 var(--serif);margin:0 0 8px;letter-spacing:-.025em}
+    .rules p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:999px;text-decoration:none;font-size:12.5px;font-weight:650;border:1px solid var(--line);background:#fff}
+    .btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+    .footer{border-top:1px solid rgba(20,45,47,.15);padding:20px 0 27px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font:11px var(--mono)}
+    .footer a{text-decoration:none} .footer a:hover{color:var(--teal)}
+    @media (max-width:980px){.hero{grid-template-columns:1fr;gap:22px}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){.wrap{width:min(100% - 34px,1160px)}.nav{min-height:60px}.brand small{display:none}.nav-actions{gap:10px;font-size:11.5px}.hero{padding:44px 0 28px}.stats{grid-template-columns:repeat(2,1fr)}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.grid{grid-template-columns:1fr}.rules{grid-template-columns:1fr;gap:20px}.project-card h2{font-size:25px}}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  </style>
+</head>
+<body id="top">
+  <header class="top">
+    <div class="wrap nav">
+      <a class="brand" href="../" aria-label="Weikang Kong, home">
+        <span class="brand-mark">WK</span>
+        <span>Weikang Kong<small>孔维康 · PROJECT ATLAS</small></span>
+      </a>
+      <div class="nav-actions">
+        <a href="../">主页</a>
+        <a href="https://k-wincox.github.io/paper-evidence/">Paper Evidence</a>
+        <a href="https://github.com/K-wincox" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Project Atlas · 2026.12</p>
+        <h1>22 个项目，<em>一条主线：把复杂问题变成可验证的系统。</em></h1>
+        <p class="lead">这是截至 2026 年 12 月 27 日的项目全景。按独立主线去重后，共 22 个项目：10 个 AI4Bio 与科研软件、4 个 Agent 与科研基础设施、8 个应用与产品工程。公开链接只指向安全、可展示的产物；涉及未发表科学或个人数据的项目保留私有状态。</p>
+      </div>
+      <aside class="note-box">
+        <b>计数口径</b>
+        只统计本人从零发起或主导构建的主项目，排除第三方参考仓库、空目录与重复子目录。<br>
+        <code>FindReceptor</code> 内含 7 条工作流，仍按 1 个平台计数；<code>AsymIF</code> 因已独立成 CLI 与工具，单列 1 项。
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="项目统计">
+      <div class="stat"><strong>22</strong><span>独立项目主线</span></div>
+      <div class="stat"><strong>10</strong><span>AI4Bio 与科研软件</span></div>
+      <div class="stat"><strong>4</strong><span>Agent 与科研基础设施</span></div>
+      <div class="stat"><strong>8</strong><span>应用与产品工程</span></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="筛选项目">
+        <button class="filter" data-filter="all" aria-pressed="true">全部 22</button>
+        <button class="filter" data-filter="research" aria-pressed="false">AI4Bio 10</button>
+        <button class="filter" data-filter="infra" aria-pressed="false">Agent / Infra 4</button>
+        <button class="filter" data-filter="product" aria-pressed="false">Applied AI 8</button>
+      </div>
+      <span class="count" id="count">显示 22 / 22</span>
+    </div>
+
+    <section class="grid" id="grid" aria-label="项目列表">
+      
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">01</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">私有研究仓库</span>
+          </div>
+          <h2>FindReceptor / ReceptorForge</h2>
+          <p class="subtitle">病毒受体发现与生成式蛋白设计平台</p>
+          <p class="summary">以结构与多模态证据连接病毒受体发现、界面拟态检索、全基因组回找与 binder 生成；把计算候选推进到引物设计、两轮 PCR 和测序确认。</p>
+          <div class="metrics"><span class="metric">7 条工作流</span><span class="metric">43 个候选受体</span><span class="metric">两轮 PCR 闭环</span></div>
+          <div class="tags"><span>AI4Bio</span><span>AF3</span><span>FoldX</span><span>PyMOL</span><span>Wet Lab</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">02</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">研究构建中</span>
+          </div>
+          <h2>ViRBind</h2>
+          <p class="subtitle">泛病毒受体识别与证据分级框架</p>
+          <p class="summary">围绕病毒受体识别的物种屏障问题，建立文献、结构、未标注背景与实验证据的 分层数据体系，避免把弱证据和阴性混为一谈。</p>
+          <div class="metrics"><span class="metric">1,913 条记录</span><span class="metric">1,049 正例 / 864 未标注</span><span class="metric">59 文献 + 45 PDB 审计</span></div>
+          <div class="tags"><span>AI4Bio</span><span>Evidence</span><span>PDB</span><span>Receptor</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">03</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">公开演示</span>
+          </div>
+          <h2>PPI-LLM / Paper Evidence</h2>
+          <p class="subtitle">生物医学图注检索与证据判读评测</p>
+          <p class="summary">把生物医学证据任务拆成定位、归属与判读三层：46 道图注定位题、14 组配对主张、0–2 分 rubric 与 Python 复算脚本，并公开交互演示。</p>
+          <div class="metrics"><span class="metric">46 定位题 + 14 判读组</span><span class="metric">24 篇可提取 / 122 图号</span><span class="metric">BM25 28/46 → 38/46</span></div>
+          <div class="tags"><span>AI4Bio</span><span>Benchmark</span><span>Rubric</span><span>Python</span></div>
+          <div class="card-foot"><a class="project-link" href="https://k-wincox.github.io/paper-evidence/" target="_blank" rel="noopener">打开项目 / 演示 <span>↗</span></a></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">04</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">研究推进中</span>
+          </div>
+          <h2>ProteinDesign / ProtTeX × Prompteina</h2>
+          <p class="subtitle">多模态蛋白数据审计与结构模型适配</p>
+          <p class="summary">审计 30 万条以上多模态蛋白记录，检查同源泄漏，用 PyTorch DDP 训练双适配器，并按同源/干净结构链分层报告 Cα lDDT。</p>
+          <div class="metrics"><span class="metric">307,536 → 248,726 序列</span><span class="metric">944 万适配参数</span><span class="metric">Cα lDDT 0.262 → 0.501</span></div>
+          <div class="tags"><span>Protein Design</span><span>PyTorch DDP</span><span>MMseqs2</span><span>AF3</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">05</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">独立工具构建</span>
+          </div>
+          <h2>AsymIF</h2>
+          <p class="subtitle">蛋白界面比较、证据融合与确定性校验</p>
+          <p class="summary">比较蛋白复合物界面的几何、接触、能量与证据；保留无命中、未运行与证据不足状态，把 102/119 对案例标为 unknown，并用 72 项测试锁定输出。</p>
+          <div class="metrics"><span class="metric">8 家族 / 42 结构 / 119 对</span><span class="metric">102 unknown</span><span class="metric">72 项测试</span></div>
+          <div class="tags"><span>Structural Bio</span><span>Foldseek</span><span>PyRosetta</span><span>Verifier</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">06</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">研究推进中</span>
+          </div>
+          <h2>FaceBind</h2>
+          <p class="subtitle">跨物种 RBD–ACE2 结合与溢出风险建模</p>
+          <p class="summary">以实验 ACE2 结构、接触网络与能量分解为基础，建立跨物种结合/溢出风险的可证伪特征与门控流程；保留已否证路线和证据边界。</p>
+          <div class="metrics"><span class="metric">470 个 ACE2 结构</span><span class="metric">17 个核心脚本</span><span class="metric">2 轮技术门控</span></div>
+          <div class="tags"><span>AI4Bio</span><span>Structure</span><span>FoldX</span><span>ACE2</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">07</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">课题数据与代码</span>
+          </div>
+          <h2>batcov</h2>
+          <p class="subtitle">中华菊头蝠 ACE2 多样性与进化分析</p>
+          <p class="summary">围绕中华菊头蝠 ACE2 的重组、正选择、系统发育与 RAISE 结合评分，整理数据、脚本和可追溯的论文图表流程。</p>
+          <div class="metrics"><span class="metric">GARD / MEME</span><span class="metric">ACE2–RBD 系统发育</span><span class="metric">RAISE 评分</span></div>
+          <div class="tags"><span>Evolution</span><span>Phylogeny</span><span>ACE2</span><span>Reproducibility</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">08</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">本地科研工作流</span>
+          </div>
+          <h2>AF3StructFlow</h2>
+          <p class="subtitle">AlphaFold 3 批量工作流与模板复合物管线</p>
+          <p class="summary">把 Excel/FASTA 输入、MSA、AF3 推理、模板复合物与跨 seed 聚类串成可中断续跑、输入输出分离的批处理工作流。</p>
+          <div class="metrics"><span class="metric">批量 MSA / AF3</span><span class="metric">模板复合物</span><span class="metric">多 seed 聚类</span></div>
+          <div class="tags"><span>AlphaFold 3</span><span>Snakemake</span><span>Batch</span><span>Linux</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">09</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">私有工程仓库</span>
+          </div>
+          <h2>BioWorkflowHub</h2>
+          <p class="subtitle">可追踪的生信工作流与绘图模板中心</p>
+          <p class="summary">用 Python 与 Snakemake 统一管理生信工作流：能力注册表、版本记录、运行日志、告警、结果清单和确定性测试。</p>
+          <div class="metrics"><span class="metric">7 条工作流</span><span class="metric">11 类绘图模板</span><span class="metric">9 个核验案例</span></div>
+          <div class="tags"><span>Snakemake</span><span>Python</span><span>Workflow</span><span>Validation</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="research">
+          <div class="card-top">
+            <span class="project-num">10</span>
+            <span class="track-label research">AI4Bio</span>
+            <span class="status">研究协作工作台</span>
+          </div>
+          <h2>Co-Scientist-agent</h2>
+          <p class="subtitle">七靶点多 Agent 蛋白设计工作台</p>
+          <p class="summary">为 EGFR、TNF-α、GLP-1R、TfR1、TL1A、TNFR1、IL-7Rα 配置专用 agent，以任务隔离、独立审查和结果台账管理候选设计。</p>
+          <div class="metrics"><span class="metric">7 个专用 agent</span><span class="metric">100 条候选材料包</span><span class="metric">独立审查与审计记录</span></div>
+          <div class="tags"><span>Agent</span><span>Protein Design</span><span>Audit</span><span>Co-Scientist</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="infra">
+          <div class="card-top">
+            <span class="project-num">11</span>
+            <span class="track-label infra">Agent / Infra</span>
+            <span class="status">私有原型仓库</span>
+          </div>
+          <h2>Kawen OS</h2>
+          <p class="subtitle">连续性优先的个人数字分身与 Agent 操作系统</p>
+          <p class="summary">不是聊天框，而是一套以长期记忆、日常节律和人类审批为核心的个人 AI 工作系统；包含 TypeScript/SQLite 核心、Web 工作台与飞书入口。</p>
+          <div class="metrics"><span class="metric">TypeScript + SQLite</span><span class="metric">Web 工作台 + 飞书</span><span class="metric">29 个测试文件</span></div>
+          <div class="tags"><span>Agents</span><span>Memory</span><span>Human-in-the-loop</span><span>SQLite</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="infra">
+          <div class="card-top">
+            <span class="project-num">12</span>
+            <span class="track-label infra">Agent / Infra</span>
+            <span class="status">本地科研系统</span>
+          </div>
+          <h2>ScholarFlow</h2>
+          <p class="subtitle">从文献发现到精读、证据与发表的科研流水线</p>
+          <p class="summary">把文献日报、Zotero、Obsidian 精读、专题证据和公众号待审稿连接起来，为每一步保留来源、状态和人工审阅闸门。</p>
+          <div class="metrics"><span class="metric">日报 / 精读 / 专题</span><span class="metric">Zotero → Obsidian</span><span class="metric">人工审阅发布</span></div>
+          <div class="tags"><span>Research OS</span><span>Zotero</span><span>Obsidian</span><span>Publishing</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="infra">
+          <div class="card-top">
+            <span class="project-num">13</span>
+            <span class="track-label infra">Agent / Infra</span>
+            <span class="status">本地协作基础设施</span>
+          </div>
+          <h2>Orca</h2>
+          <p class="subtitle">个人 AI 协作协议、技能与 Harness 路由层</p>
+          <p class="summary">统一管理科研技能、工具入口、多 Agent 分工和人机协作规范；把一次性的对话沉淀为可复用的项目规则与执行包。</p>
+          <div class="metrics"><span class="metric">技能与 Harness 路由</span><span class="metric">Human / Shared / AI 分层</span><span class="metric">可复用任务模板</span></div>
+          <div class="tags"><span>Protocol</span><span>Skills</span><span>Workflow</span><span>Collaboration</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="infra">
+          <div class="card-top">
+            <span class="project-num">14</span>
+            <span class="track-label infra">Agent / Infra</span>
+            <span class="status">本地实用工具</span>
+          </div>
+          <h2>Obsidian Web Import Agent</h2>
+          <p class="subtitle">可追溯网页到 Obsidian 的本地整理 Agent</p>
+          <p class="summary">读取网址索引，抽取正文与元数据，生成带来源、分类和日期的 Obsidian 笔记；支持断点续跑、跳过已完成条目并记录失败原因。</p>
+          <div class="metrics"><span class="metric">断点续跑</span><span class="metric">来源与失败日志</span><span class="metric">单元测试</span></div>
+          <div class="tags"><span>Python</span><span>Obsidian</span><span>Agent</span><span>Provenance</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">15</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">开源发布</span>
+          </div>
+          <h2>LabBuddy</h2>
+          <p class="subtitle">面向湿实验研究者的本地优先移动工作台</p>
+          <p class="summary">把 protocol、日程、计时器、稀释计算、库存、OCR 草稿和结果卡片收进手机端，公开提供 Android APK 与 iOS 原型包。</p>
+          <div class="metrics"><span class="metric">v1.0.1 公开发布</span><span class="metric">Android APK + iOS 原型</span><span class="metric">SwiftUI + Flutter</span></div>
+          <div class="tags"><span>SwiftUI</span><span>Flutter</span><span>Wet Lab</span><span>Mobile</span></div>
+          <div class="card-foot"><a class="project-link" href="https://github.com/K-wincox/LabBuddy" target="_blank" rel="noopener">打开项目 / 演示 <span>↗</span></a></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">16</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">私有 Beta 仓库</span>
+          </div>
+          <h2>MagicMirror</h2>
+          <p class="subtitle">AI 优先的数字衣柜与每日穿搭助手</p>
+          <p class="summary">以“今天穿什么”为入口，连接衣物上传、结构化推荐、缺失单品建议、穿搭日记和反馈；SwiftUI + Go + PWA + Flutter 多端共用一套 API。</p>
+          <div class="metrics"><span class="metric">SwiftUI + Go</span><span class="metric">Web PWA + Flutter</span><span class="metric">多端推荐闭环</span></div>
+          <div class="tags"><span>SwiftUI</span><span>Go</span><span>Recommendation</span><span>Product</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">17</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">可运行 MVP</span>
+          </div>
+          <h2>RoomDesign</h2>
+          <p class="subtitle">户型图到 3D 白模与 AI 装修效果图 MVP</p>
+          <p class="summary">上传户型图后解析房间、编辑真 3D 白模与家具材质，再用场景语义驱动效果图生成，支持机位、版本、图库和 A/B 对比。</p>
+          <div class="metrics"><span class="metric">Next.js 15 + R3F</span><span class="metric">3D Scene Schema</span><span class="metric">OpenAI / mock 双 Provider</span></div>
+          <div class="tags"><span>Next.js</span><span>3D</span><span>AI Render</span><span>TypeScript</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">18</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">私有可用构建</span>
+          </div>
+          <h2>Sweet-Home-Chef / 雪泥厨房</h2>
+          <p class="subtitle">双人家庭菜谱、点餐与采购微信小程序</p>
+          <p class="summary">面向固定两人的家庭点餐小程序：角色与访客权限、菜谱导入、多菜订单、库存流水、制作步骤、通知、评价与营养估算。</p>
+          <div class="metrics"><span class="metric">64 个测试文件</span><span class="metric">角色 / 访客权限</span><span class="metric">菜谱 → 点单 → 库存闭环</span></div>
+          <div class="tags"><span>WeChat</span><span>TypeScript</span><span>TDesign</span><span>Product</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">19</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">个人线上项目</span>
+          </div>
+          <h2>Xueni Space / 雪泥-网站</h2>
+          <p class="subtitle">双人故事、小游戏与塔罗的个人网站</p>
+          <p class="summary">把共同故事、情侣玩法与 3D 塔罗整合成一个双人空间，配套 API 路由、部署脚本、静态资源构建与端到端验证脚本。</p>
+          <div class="metrics"><span class="metric">双人故事空间</span><span class="metric">情侣小游戏 + 塔罗</span><span class="metric">Cloudflare 部署</span></div>
+          <div class="tags"><span>JavaScript</span><span>Cloudflare</span><span>Creative</span><span>Web</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">20</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">制作管线推进中</span>
+          </div>
+          <h2>AIFilm</h2>
+          <p class="subtitle">AI 影视预演与写实人物生产线</p>
+          <p class="summary">把分镜、Blender 白模、ComfyUI 模型、配音配乐、口型实验与审片串成生产线；已完成 15.5 秒白模预演并保留阶段性实测记录。</p>
+          <div class="metrics"><span class="metric">15.5 秒白模预演</span><span class="metric">ComfyUI + Blender</span><span class="metric">配音 / 配乐 / 口型实测</span></div>
+          <div class="tags"><span>ComfyUI</span><span>Blender</span><span>AI Video</span><span>Creative</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">21</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">本地设计系统</span>
+          </div>
+          <h2>VibeMotionDesign</h2>
+          <p class="subtitle">可读、可复用的设计动效生产系统</p>
+          <p class="summary">把上游设计参考提取为个人动效原则、风格预设、Remotion 组件、场景 Schema 和可审阅的渲染流程，而不是一次性视频脚本。</p>
+          <div class="metrics"><span class="metric">Remotion Kit</span><span class="metric">Scene Schema</span><span class="metric">渲染 + 审阅闭环</span></div>
+          <div class="tags"><span>Remotion</span><span>Design System</span><span>Motion</span><span>TypeScript</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+        <article class="project-card" data-track="product">
+          <div class="card-top">
+            <span class="project-num">22</span>
+            <span class="track-label product">Applied AI</span>
+            <span class="status">本地系统</span>
+          </div>
+          <h2>WealthOS</h2>
+          <p class="subtitle">本地优先的个人财务、资产与决策操作系统</p>
+          <p class="summary">把银行/支付导入、现金流预算、资产组合、市场温度、研究清单与月报放进本地优先的数据仓库和 Web 工作台，默认脱敏并保留人工确认。</p>
+          <div class="metrics"><span class="metric">多源数据仓库</span><span class="metric">预算 / 组合 / 市场看板</span><span class="metric">本地优先 + 脱敏</span></div>
+          <div class="tags"><span>Python</span><span>Data Warehouse</span><span>Finance</span><span>Local-first</span></div>
+          <div class="card-foot"><span class="project-note">私有或本地构建 · 可申请演示</span></div>
+        </article>
+    </section>
+
+    <section class="rules">
+      <div>
+        <h2>不把“仓库数”当成能力。</h2>
+        <p>项目之间共享同一种工作方式：先把问题、证据和边界写清楚，再搭最小可运行系统，最后用测试、审阅或实验去反驳它。很多项目仍在迭代，所以这里只公开可验证的现状，不把原型包装成产品。</p>
+      </div>
+      <div>
+        <h2>想从哪一个开始看？</h2>
+        <p>偏科研可先看 FindReceptor、ViRBind 与 Paper Evidence；偏 Agent 可看 Kawen OS、ScholarFlow 与 Orca；偏工程与产品可看 LabBuddy、RoomDesign 与 MagicMirror。</p>
+        <div class="cta">
+          <a class="btn primary" href="https://k-wincox.github.io/paper-evidence/">打开 Paper Evidence <span>↗</span></a>
+          <a class="btn" href="https://github.com/K-wincox/K-wincox/blob/main/PROJECTS.md" target="_blank" rel="noopener">GitHub 清单 <span>↗</span></a>
+          <a class="btn" href="../">返回主页</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>© 2026 Weikang Kong · 孔维康 · 22 independent projects</span>
+    <span><a href="../">Home</a> · <a href="https://github.com/K-wincox" target="_blank" rel="noopener">GitHub</a> · <a href="https://k-wincox.github.io/paper-evidence/">Paper Evidence</a></span>
+  </footer>
+
+  <script>
+    const buttons = [...document.querySelectorAll('.filter')];
+    const cards = [...document.querySelectorAll('.project-card')];
+    const counter = document.querySelector('#count');
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        let shown = 0;
+        buttons.forEach(item => item.setAttribute('aria-pressed', item === button ? 'true' : 'false'));
+        cards.forEach(card => {
+          const visible = filter === 'all' || card.dataset.track === filter;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        counter.textContent = `显示 ${shown} / 22`;
+      });
+    });
+  </script>
+</body>
+</html>

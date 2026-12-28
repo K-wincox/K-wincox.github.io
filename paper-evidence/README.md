@@ -1,5 +1,8 @@
 # Paper Evidence　从图注检索到证据判读
 
+**Live demo:** https://k-wincox.github.io/paper-evidence/  
+**Repository scope:** public-safe demo, anonymized retrieval features, ranking tables, rubric examples, and a deterministic replay script. No paper PDFs, raw lab records, model weights, or unpublished research data are included.
+
 **Why can a correct citation still lead to an unsupported claim?** This pilot separates figure retrieval from evidence review. The offline replay reproduces 46 target ranks across three settings. Three case studies in Chinese illustrate how to review the task itself before grading an answer.
 
 打开 `index.html`，先做一道判断题，再查看原题的歧义、参考改写和评分依据。检索区可以切换命中标准、查看 8 道首位错题，或只看更换检索方法后退步的 2 道题。页面无需联网，论文链接供自选核查。

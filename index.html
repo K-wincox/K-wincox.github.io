@@ -44,11 +44,14 @@
     .focus-list li{font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:5px;color:var(--muted);background:rgba(255,255,255,.3)}
     .focus-list li::before{content:"/ ";color:var(--teal);font-family:var(--mono)}
     .hero-side{display:flex;justify-content:center}
-    .portrait-card{width:min(100%,292px);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px;box-shadow:16px 16px 0 #e6ece5;position:relative;transform:rotate(2deg);transition:transform .3s}
-    .portrait-card:hover{transform:rotate(0)}
-    .portrait-card::before{content:"OPEN TO GOOD QUESTIONS";position:absolute;top:-12px;left:20px;background:var(--warm);color:#fff;padding:3px 8px;font:700 9px var(--mono);letter-spacing:.1em;border-radius:3px}
-    .portrait-frame{overflow:hidden;border-radius:4px;background:#d9e7ed;aspect-ratio:4/5}
-    .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 28%;display:block;filter:saturate(.92)}
+    .identity-card{width:min(100%,292px);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:15px;box-shadow:16px 16px 0 #e6ece5;position:relative;transform:rotate(1.4deg);transition:transform .3s}
+    .identity-card:hover{transform:rotate(0)}
+    .identity-card::before{content:"OPEN TO GOOD QUESTIONS";position:absolute;top:-12px;left:20px;background:var(--warm);color:#fff;padding:3px 8px;font:700 9px var(--mono);letter-spacing:.1em;border-radius:3px}
+    .identity-panel{overflow:hidden;border-radius:4px;background:linear-gradient(145deg,#173b43,#0b5a55);aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;padding:22px;position:relative;color:#e8f4ee}
+    .identity-panel::after{content:"";position:absolute;right:-38px;top:-28px;width:160px;height:160px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+    .identity-top{font:600 9.5px var(--mono);letter-spacing:.14em;color:#9ed8c8;position:relative;z-index:1}
+    .identity-monogram{font:700 86px/.9 Georgia,"Times New Roman",serif;letter-spacing:-.07em;color:#fffefa;position:relative;z-index:1}
+    .identity-bottom{font:10px var(--mono);line-height:1.55;color:#c8e2da;position:relative;z-index:1}
     .portrait-meta{display:flex;align-items:center;gap:7px;margin:13px 0 7px;font:11px var(--mono);color:var(--muted);letter-spacing:.04em}
     .status-dot{width:6px;height:6px;background:var(--teal);border-radius:50%}
     .caption{font-size:12px;line-height:1.6;margin:0;color:var(--ink);font-weight:650}
@@ -92,6 +95,8 @@
     .tags span{font:10.5px var(--mono);color:var(--muted);background:#eff3ed;padding:3px 6px;border-radius:3px}
     .project-link{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;text-decoration:none;margin-top:15px;color:var(--teal)}
     .project-link:hover{text-decoration:underline;text-underline-offset:4px}
+    .project-links{display:flex;gap:15px;flex-wrap:wrap;align-items:center;margin-top:15px}
+    .project-links .project-link{margin-top:0}
     .project-note{font:10.5px var(--mono);color:var(--muted);margin-top:15px}
     .toolbox-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 45px;border-top:1px solid var(--line);padding-top:10px}
     .tool-group{border-bottom:1px solid var(--line);padding:18px 0 20px}
@@ -109,7 +114,7 @@
     .footer a:hover{color:var(--teal)}
     .reveal{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}
     @media (max-width:860px){
-      .hero{grid-template-columns:1fr;gap:43px;padding:55px 0 55px}.hero-side{justify-content:flex-start}.portrait-card{width:245px;box-shadow:12px 12px 0 #e6ece5}
+      .hero{grid-template-columns:1fr;gap:43px;padding:55px 0 55px}.hero-side{justify-content:flex-start}.identity-card{width:245px;box-shadow:12px 12px 0 #e6ece5}
       .section{padding-top:53px}.section-head{grid-template-columns:1fr;gap:5px}.kicker{padding-top:0}
       .about-grid{grid-template-columns:1fr;gap:27px}
       .filters{margin-left:0}.project-grid{grid-template-columns:repeat(2,1fr)}
@@ -119,7 +124,7 @@
       .wrap{width:min(100% - 36px,1120px)}.nav{min-height:62px;gap:12px}.brand small{display:none}.brand{font-size:14px}.brand-mark{width:31px;height:31px}
       nav{gap:13px}nav a{font-size:12px}.btn.small{padding:7px 10px;font-size:11px}.btn.small span{display:none}
       h1{font-size:39px}.lead{font-size:15px}.sub{font-size:13px}.cta-row{gap:8px}.btn{padding:10px 14px;font-size:12px}
-      .focus-list{gap:6px}.focus-list li{font-size:11px}.portrait-card{width:220px}.project-grid{grid-template-columns:1fr;gap:13px}
+      .focus-list{gap:6px}.focus-list li{font-size:11px}.identity-card{width:220px}.project-grid{grid-template-columns:1fr;gap:13px}
       .project-visual{height:125px}.project h3{font-size:25px}.toolbox-grid{grid-template-columns:1fr}.about-copy p{font-size:14.5px}
       .closing{padding:28px 0}.footer{font-size:10px;gap:9px}.footer-links{gap:13px}
     }
@@ -162,8 +167,12 @@
         </ul>
       </div>
       <aside class="hero-side">
-        <div class="portrait-card">
-          <div class="portrait-frame"><img src="assets/avatar.jpg" alt="孔维康的个人照片"></div>
+        <div class="identity-card">
+          <div class="identity-panel">
+            <div class="identity-top">AI4SCIENCE · BEIJING</div>
+            <div class="identity-monogram">WK</div>
+            <div class="identity-bottom">WET LAB × MODELS × TOOLS</div>
+          </div>
           <div class="portrait-meta"><span class="status-dot"></span> DIRECT PHD · BEIJING</div>
           <p class="caption">Pathogen Biology<br><span>Peking Union Medical College × Changping Laboratory</span></p>
           <div class="micro-row"><span>WET LAB</span><span>+</span><span>AI4SCIENCE</span><span>+</span><span>TOOLS</span></div>
@@ -213,7 +222,10 @@
             <h3>Paper Evidence</h3>
             <p>从图注检索到证据判读：用 46 道定位题、14 组正反主张和 0–2 分评分细则，探索模型是否真的读懂了生物学证据。</p>
             <div class="tags"><span>Python</span><span>BM25</span><span>Benchmark</span><span>Evidence</span></div>
-            <a class="project-link" href="paper-evidence/">打开交互演示 <span>↗</span></a>
+            <div class="project-links">
+              <a class="project-link" href="paper-evidence/">打开交互演示 <span>↗</span></a>
+              <a class="project-link" href="https://github.com/K-wincox/PaperEvidence" target="_blank" rel="noopener">GitHub 仓库 <span>↗</span></a>
+            </div>
           </div>
         </article>
 
@@ -238,6 +250,28 @@
             <p>给湿实验研究者用的移动工作台：把 protocol、日程、计时、稀释计算、库存与 OCR 草稿整理到一个更轻的流程里。</p>
             <div class="tags"><span>SwiftUI</span><span>Flutter</span><span>Wet Lab</span><span>Mobile</span></div>
             <a class="project-link" href="https://github.com/K-wincox/LabBuddy" target="_blank" rel="noopener">在 GitHub 查看 <span>↗</span></a>
+          </div>
+        </article>
+
+        <article class="project" data-categories="tools">
+          <div class="project-visual">
+            <svg viewBox="0 0 360 112" role="img" aria-label="BioWorkflowHub 工作流节点图">
+              <rect width="360" height="112" fill="#edf1e8"/>
+              <path d="M82 56h47M177 56h34M163 42l17 14-17 14M127 42l18 14-18 14" fill="none" stroke="#628d81" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="65" cy="56" r="17" fill="#173b43"/><path d="M57 56h16M65 48v16" stroke="#a6d6c8" stroke-width="3" stroke-linecap="round"/>
+              <rect x="129" y="33" width="48" height="46" rx="8" fill="#087366"/><path d="M145 46h16M145 55h16M145 64h10" stroke="#d9f0e8" stroke-width="3" stroke-linecap="round"/>
+              <rect x="211" y="24" width="85" height="24" rx="6" fill="#fff" stroke="#bfd4c9"/><rect x="223" y="33" width="47" height="5" rx="2" fill="#8dafaa"/>
+              <rect x="211" y="60" width="85" height="24" rx="6" fill="#fff" stroke="#bfd4c9"/><rect x="223" y="69" width="32" height="5" rx="2" fill="#8dafaa"/><circle cx="284" cy="72" r="4" fill="#d77842"/>
+              <path d="M224 81v10h40V81" fill="none" stroke="#628d81" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
+            <span class="visual-label">RESEARCH TOOL</span>
+          </div>
+          <div class="project-body">
+            <div class="project-meta"><span>Research Tooling</span><span class="project-status">工程实现</span></div>
+            <h3>BioWorkflowHub</h3>
+            <p>把常用生信分析做成可复用、可追踪的工作流：统一注册表、配置校验、运行日志、告警与结果 manifest，让每一步可复现。</p>
+            <div class="tags"><span>Python</span><span>Snakemake</span><span>Workflow</span><span>Reproducibility</span></div>
+            <span class="project-note">7 条工作流 · 11 类绘图模板 · 9 个验证案例</span>
           </div>
         </article>
 

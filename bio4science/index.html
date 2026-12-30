@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bio4Science Loop — a public-safe interactive concept demo connecting wet-lab observations, QC, workflow planning, evidence judgment, and next experiments.">
+  <title>Bio4Science Loop · Research Demo</title>
+  <link rel="stylesheet" href="../demo-shared.css">
+  <style>
+    body { background: #f6f5ef; }
+    .hero { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 42px; align-items: end; padding: 64px 0 38px; }
+    h1 { margin: 0; font: 700 clamp(35px, 5vw, 60px)/1.15 var(--serif); letter-spacing: -0.045em; }
+    h1 em { display: block; color: var(--teal); font-style: normal; }
+    .lead { max-width: 690px; margin: 22px 0 0; color: #365254; font-size: 15.5px; }
+    .hero-note { margin-bottom: 5px; }
+    .loop-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; align-items: start; }
+    .workbench { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+    .stepper { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--line); background: #f9f8f3; }
+    .loop-step { border: 0; border-right: 1px solid var(--line); background: transparent; padding: 14px 10px 13px; text-align: left; color: var(--muted); }
+    .loop-step:last-child { border-right: 0; }
+    .loop-step span { display: block; margin-bottom: 4px; color: #8ba29f; font: 10px var(--mono); }
+    .loop-step strong { display: block; font-size: 12.5px; line-height: 1.35; }
+    .loop-step.active { background: var(--navy); color: #fff; }
+    .loop-step.active span { color: #99d7c6; }
+    .stage-wrap { min-height: 360px; padding: 25px 27px 22px; }
+    .stage { display: none; }
+    .stage.active { display: block; }
+    .stage-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 18px; }
+    .stage-num { padding-top: 4px; color: var(--teal); font: 700 12px var(--mono); letter-spacing: 0.08em; }
+    .stage h2 { margin: 0; font: 700 25px/1.25 var(--serif); letter-spacing: -0.025em; }
+    .stage-head p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .data-table th { text-align: left; padding: 10px 11px; background: #edf4ef; color: var(--ink); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .data-table td { padding: 12px 11px; border-bottom: 1px solid #e5ebe6; }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .status { display: inline-block; padding: 3px 7px; border-radius: 4px; font: 10.5px var(--mono); }
+    .status.good { background: #e6f3ec; color: #14654b; }
+    .status.warn { background: #f9eadb; color: #975522; }
+    .status.unknown { background: #edf0f2; color: #536a77; }
+    .callout { margin-top: 18px; padding: 12px 14px; border-left: 3px solid var(--teal); background: #edf6f1; color: #345653; font-size: 12.5px; line-height: 1.7; }
+    .qc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .qc-item { border: 1px solid #e0e8e2; border-radius: 7px; padding: 14px; background: #fbfcf9; }
+    .qc-item.warn { border-color: #e8cdb6; background: #fdf5ed; }
+    .qc-item.hold { border-color: #d6c9df; background: #f8f3fb; }
+    .qc-state { display: inline-block; margin-bottom: 7px; font: 700 10px var(--mono); letter-spacing: 0.06em; }
+    .qc-item.pass .qc-state { color: #14654b; }
+    .qc-item.warn .qc-state { color: #975522; }
+    .qc-item.hold .qc-state { color: #654579; }
+    .qc-item h3 { margin: 0 0 4px; font-size: 13px; }
+    .qc-item p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+    .stage-foot { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
+    .field-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 7px; background: #fbfcf9; margin-bottom: 16px; }
+    .field-row label { color: var(--muted); font-size: 12px; }
+    .field-row select { max-width: 62%; border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 6px 8px; color: var(--ink); font-size: 12px; }
+    .plan-list { display: grid; gap: 8px; }
+    .plan-step { display: flex; gap: 12px; align-items: flex-start; border: 1px solid #e0e8e2; border-radius: 7px; padding: 11px 12px; }
+    .plan-step > span { color: #8ba29f; font: 10px var(--mono); padding-top: 2px; }
+    .plan-step strong { font-size: 12.5px; }
+    .plan-step p { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.55; }
+    .plan-step.done { background: #f1f7f3; border-color: #cfe2d7; }
+    .plan-step.active { background: #eef7f5; border-color: #afd7cc; }
+    .answer-list { display: grid; gap: 9px; margin-top: 16px; }
+    .answer-btn { width: 100%; border: 1px solid var(--line); border-radius: 7px; background: #fff; padding: 12px 14px; text-align: left; color: var(--ink); font-size: 12.5px; line-height: 1.5; }
+    .answer-btn:hover { border-color: #93bfb3; background: #f3faf6; }
+    .answer-btn.correct { border-color: #4a9c7f; background: #eaf6ef; }
+    .answer-btn.wrong { border-color: #d79a6c; background: #fdf1e8; }
+    .feedback { margin-top: 14px; padding: 12px 14px; border-radius: 7px; background: #edf6f1; border-left: 3px solid var(--teal); font-size: 12.5px; line-height: 1.7; }
+    .feedback strong { color: var(--teal); }
+    .feedback.bad { background: #fdf1e8; border-left-color: var(--warm); }
+    .feedback.bad strong { color: #975522; }
+    .mini-links { margin-top: 14px; }
+    .decision-card, .experiment-card { border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+    .decision-card { background: #fbf4ee; border-color: #e7cdb8; }
+    .decision-card h3, .experiment-card h3 { margin: 7px 0 7px; font-size: 16px; }
+    .decision-card p { margin: 0; color: #6c5948; font-size: 12px; line-height: 1.7; }
+    .experiment-card { background: #f6faf7; margin-top: 10px; }
+    .experiment-card ol { margin: 10px 0 15px; padding-left: 18px; color: #365653; font-size: 12px; line-height: 1.8; }
+    .stage-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 27px; border-top: 1px solid var(--line); background: #fbfaf6; }
+    .stage-actions span { color: var(--muted); font: 10.5px var(--mono); }
+    .run-rail { display: grid; gap: 14px; position: sticky; top: 84px; }
+    .rail-card { border: 1px solid var(--line); border-radius: 9px; background: var(--card); padding: 17px; }
+    .rail-kicker { margin: 0 0 9px; color: var(--teal); font: 600 10px var(--mono); letter-spacing: 0.09em; }
+    .rail-card pre { margin: 0; white-space: pre-wrap; color: #345452; font: 10.5px/1.65 var(--mono); }
+    .rail-card h3 { margin: 0 0 6px; font: 700 18px/1.35 var(--serif); }
+    .rail-card p { margin: 0 0 12px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .principles { padding: 33px 0 0; }
+    .principles h2 { margin: 0 0 17px; font: 700 28px/1.3 var(--serif); letter-spacing: -0.03em; }
+    .principle-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .principle { border-top: 2px solid var(--teal); padding-top: 11px; }
+    .principle span { color: var(--teal); font: 600 10px var(--mono); }
+    .principle h3 { margin: 5px 0 4px; font-size: 13px; }
+    .principle p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.6; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 45px; }
+      .loop-layout { grid-template-columns: 1fr; }
+      .run-rail { position: static; grid-template-columns: 1fr 1fr; }
+      .principle-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .stepper { grid-template-columns: repeat(5, 1fr); overflow-x: auto; }
+      .loop-step { min-width: 92px; padding: 11px 8px; }
+      .loop-step strong { font-size: 11.5px; }
+      .stage-wrap { padding: 20px 17px 17px; }
+      .qc-grid { grid-template-columns: 1fr; }
+      .run-rail { grid-template-columns: 1fr; }
+      .principle-grid { grid-template-columns: 1fr 1fr; }
+      .field-row { align-items: flex-start; flex-direction: column; }
+      .field-row select { max-width: 100%; width: 100%; }
+      .stage-actions { padding: 12px 17px; }
+      .data-table { min-width: 0; font-size: 11.5px; }
+      .data-table th, .data-table td { padding: 9px 6px; }
+      .data-table th:nth-child(2), .data-table td:nth-child(2) { display: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="demo-top">
+    <div class="wrap demo-nav">
+      <a class="demo-brand" href="../">
+        <span class="demo-mark">B4S</span>
+        <span>Bio4Science<small>RESEARCH LOOP · CONCEPT DEMO</small></span>
+      </a>
+      <nav class="demo-links" aria-label="演示导航">
+        <a href="../">主页</a>
+        <a href="../paper-evidence/" class="hide-small">Paper Evidence</a>
+        <a href="../magicmirror/" class="hide-small">MagicMirror</a>
+        <a href="../kawen/" class="hide-small">Kawen OS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="demo-kicker">Bio4Science · From observation to next experiment</p>
+        <h1>让每一步科研判断，<em>都可以回放。</em></h1>
+        <p class="lead">一个公开安全的概念演示：把原始实验观察、数据质控、工作流计划、证据判读和下一步实验放进同一条可审计的闭环。</p>
+      </div>
+      <div class="hero-note demo-note">
+        <b>Illustrative data only.</b> 不连接私有实验室、数据库或未发表数据。这里的样本、读数和判断均为合成示例；真实评测入口见 <a href="../paper-evidence/">Paper Evidence</a>。
+      </div>
+    </section>
+
+    <section class="loop-layout" aria-label="Bio4Science research loop">
+      <div class="workbench">
+        <div class="stepper" role="tablist" aria-label="科研闭环步骤">
+          <button class="loop-step active" role="tab" aria-selected="true" data-step="0"><span>01</span><strong>原始观察</strong></button>
+          <button class="loop-step" role="tab" aria-selected="false" data-step="1"><span>02</span><strong>质控校准</strong></button>
+          <button class="loop-step" role="tab" aria-selected="false" data-step="2"><span>03</span><strong>工作流计划</strong></button>
+          <button class="loop-step" role="tab" aria-selected="false" data-step="3"><span>04</span><strong>证据判读</strong></button>
+          <button class="loop-step" role="tab" aria-selected="false" data-step="4"><span>05</span><strong>下一步实验</strong></button>
+        </div>
+
+        <div class="stage-wrap">
+          <section class="stage active" data-stage="0" role="tabpanel">
+            <div class="stage-head">
+              <span class="stage-num">01 / 05</span>
+              <div>
+                <h2>原始实验观察</h2>
+                <p>先把样本、批次和读数记清楚，不急着下生物学结论。</p>
+              </div>
+            </div>
+            <div class="obs-table-wrap">
+              <table class="data-table">
+                <thead><tr><th>样本</th><th>组别</th><th>示意读数</th><th>批次</th><th>现场备注</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>S01</strong></td><td>处理</td><td>24.1</td><td>B1</td><td><span class="status good">对照齐全</span></td></tr>
+                  <tr><td><strong>S02</strong></td><td>对照</td><td>27.8</td><td>B1</td><td><span class="status good">对照齐全</span></td></tr>
+                  <tr><td><strong>S03</strong></td><td>处理</td><td>29.4</td><td>B2</td><td><span class="status warn">缺少 NTC</span></td></tr>
+                  <tr><td><strong>S04</strong></td><td>待定</td><td>—</td><td>B2</td><td><span class="status unknown">身份待确认</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout"><strong>原则：</strong>“未标注 / 未完成”不是阴性；“读到一个数字”也不等于“知道机制”。</div>
+          </section>
+
+          <section class="stage" data-stage="1" role="tabpanel">
+            <div class="stage-head">
+              <span class="stage-num">02 / 05</span>
+              <div>
+                <h2>质控与校准</h2>
+                <p>把检查结果拆成可定位的项目，而不是一个不透明的总分。</p>
+              </div>
+            </div>
+            <div class="qc-grid">
+              <div class="qc-item pass"><span class="qc-state">PASS</span><h3>Input schema</h3><p>字段齐全：sample_id、group、readout、batch、note。</p></div>
+              <div class="qc-item warn"><span class="qc-state">WARN</span><h3>Controls</h3><p>批次 B2 缺少 NTC；需要补齐，或者把该批次降级。</p></div>
+              <div class="qc-item hold"><span class="qc-state">HOLD</span><h3>Batch balance</h3><p>B1 / B2 中处理与对照分布不均衡；先检查批次效应。</p></div>
+              <div class="qc-item pass"><span class="qc-state">PASS</span><h3>Unknown preserved</h3><p>S04 保持 unknown，不强行填充成阴性。</p></div>
+            </div>
+            <p class="stage-foot">QC 的产物不是“通过 / 不通过”一个分数，而是可定位、可重跑、能追溯到样本的检查项。</p>
+          </section>
+
+          <section class="stage" data-stage="2" role="tabpanel">
+            <div class="stage-head">
+              <span class="stage-num">03 / 05</span>
+              <div>
+                <h2>工作流计划</h2>
+                <p>像 BioWorkflowHub 一样，先声明输入与执行契约，再进入运行。</p>
+              </div>
+            </div>
+            <div class="field-row">
+              <label for="workflow-select">示例工作流</label>
+              <select id="workflow-select">
+                <option value="phylogeny">系统发育建树 · Experimental</option>
+                <option value="alignment">多序列比对 · Candidate</option>
+                <option value="rnaseq">RNA-seq 参考比对 · Candidate</option>
+              </select>
+            </div>
+            <div class="plan-list">
+              <div class="plan-step done"><span>01</span><div><strong>Input contract</strong><p>输入路径、序列类型、重复 ID 与缺失值先校验。</p></div></div>
+              <div class="plan-step done"><span>02</span><div><strong>Toolchain preflight</strong><p>检查工具版本与所需引用；不把“未运行”写成成功。</p></div></div>
+              <div class="plan-step active"><span>03</span><div><strong>Dry run &amp; plan</strong><p id="workflow-plan-text">FASTA → MAFFT / trimAl → IQ-TREE 3 或 MEGA → tree figure。</p></div></div>
+              <div class="plan-step"><span>04</span><div><strong>Immutable run directory</strong><p>每次结果写入新目录，记录 manifest、日志与校验值。</p></div></div>
+            </div>
+            <p class="stage-foot">示例 demo 只展示计划与契约，不实际运行外部工具。</p>
+          </section>
+
+          <section class="stage" data-stage="3" role="tabpanel">
+            <div class="stage-head">
+              <span class="stage-num">04 / 05</span>
+              <div>
+                <h2>证据判读：能支持这个说法吗？</h2>
+                <p>改编自公开的 Paper Evidence 评分示例 P03；先看材料，再做判断。</p>
+              </div>
+            </div>
+            <p class="stage-foot" style="margin-top:0;color:#345653;font-size:13px;line-height:1.75">材料：研究者测量了一组蛋白的丰度，并把变化映射到 STRING 网络。有人据此声称：“图中每条连线，都是这项研究逐对实验验证的。”</p>
+            <div class="answer-list">
+              <button class="answer-btn" data-answer="wrong0">A. 可以，图中每条边都经过逐对实测。</button>
+              <button class="answer-btn" data-answer="right">B. 不能；丰度是本研究的实测结果，连线来自外部数据库，材料不足以支持逐条实验验证。</button>
+              <button class="answer-btn" data-answer="wrong1">C. 不能；这些连线说明蛋白之间完全没有互作。</button>
+            </div>
+            <div id="evidence-feedback" class="feedback" hidden></div>
+            <div class="mini-links"><a class="demo-btn ghost" href="../paper-evidence/" target="_blank" rel="noopener">在真实 Paper Evidence 中继续测试 <span>↗</span></a></div>
+          </section>
+
+          <section class="stage" data-stage="4" role="tabpanel">
+            <div class="stage-head">
+              <span class="stage-num">05 / 05</span>
+              <div>
+                <h2>下一步实验与可审计决定</h2>
+                <p>把“暂不下结论”转成可执行、可证伪的下一步。</p>
+              </div>
+            </div>
+            <div class="decision-card">
+              <span class="demo-chip">DECISION · HOLD FOR EVIDENCE</span>
+              <h3>暂不下机制结论，先补实验</h3>
+              <p>当前材料里有缺少 NTC、批次不平衡和证据范围不匹配。先补齐实验设计，再决定是否进入下一轮。</p>
+            </div>
+            <div class="experiment-card">
+              <h3>下一步实验</h3>
+              <ol>
+                <li>在 B2 补齐 NTC 与阳性对照，固定同批材料。</li>
+                <li>平衡 B1 / B2 的处理与对照，记录完整样本表。</li>
+                <li>用独立测量复核效应大小，并预设可证伪阈值。</li>
+                <li>把原始读数、QC 与证据出处一起写入 manifest。</li>
+              </ol>
+              <button id="export-json" class="demo-btn primary">导出示例 Run JSON <span>↓</span></button>
+            </div>
+          </section>
+        </div>
+
+        <div class="stage-actions">
+          <button id="prev-step" class="demo-btn ghost" type="button">← 上一步</button>
+          <span id="stage-label">01 / 05 · Observation</span>
+          <button id="next-step" class="demo-btn primary" type="button">下一步 →</button>
+        </div>
+      </div>
+
+      <aside class="run-rail">
+        <div class="rail-card">
+          <p class="rail-kicker">RUN MANIFEST · DEMO-R01</p>
+          <pre id="manifest-preview">{
+  "run_id": "demo-r01",
+  "data": "illustrative",
+  "step": "observation",
+  "workflow": "pending",
+  "evidence_check": "pending",
+  "decision": "pending"
+}</pre>
+        </div>
+        <div class="rail-card">
+          <p class="rail-kicker">NEXT ACTION</p>
+          <h3 id="next-title">先核对原始观察</h3>
+          <p id="next-text">从样本、批次与对照开始，别让“缺失”被悄悄写成“阴性”。</p>
+          <a class="demo-btn ghost" href="../paper-evidence/">打开真实 Paper Evidence <span>↗</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="principles">
+      <h2>这条演示想证明什么</h2>
+      <div class="principle-grid">
+        <div class="principle"><span>01 / AUDIT</span><h3>可定位的质控</h3><p>每个结论都能回到具体样本、批次、字段与检查项。</p></div>
+        <div class="principle"><span>02 / PROVENANCE</span><h3>证据来源分离</h3><p>实测读数、数据库关系、预测与证据不足分开处理。</p></div>
+        <div class="principle"><span>03 / REPLAY</span><h3>确定性回放</h3><p>输入、计划、工作流与 manifest 固定，结果才可复核。</p></div>
+        <div class="principle"><span>04 / NEXT</span><h3>下一步实验</h3><p>不确定不是终点，而是通向对照、实验与验证的入口。</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="wrap demo-footer-row">
+      <span>Bio4Science Loop · Public-safe concept demo · Illustrative data only</span>
+      <span><a href="../">主页</a> · <a href="../paper-evidence/">Paper Evidence</a> · <a href="../magicmirror/">MagicMirror</a> · <a href="../kawen/">Kawen OS</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const steps = [...document.querySelectorAll(".loop-step")];
+    const stages = [...document.querySelectorAll(".stage")];
+    const labels = [
+      ["01 / 05 · Observation", "先核对原始观察", "从样本、批次与对照开始，别让“缺失”被悄悄写成“阴性”。"],
+      ["02 / 05 · QC", "运行质控与校准", "把控制、批次与未知状态拆开检查，输出可定位的检查项。"],
+      ["03 / 05 · Workflow", "验证工作流计划", "先声明输入契约与工具链前置条件，再决定是否运行。"],
+      ["04 / 05 · Evidence", "区分实测与推导", "证据判读不是二选一：材料能支持什么，必须被明确说明。"],
+      ["05 / 05 · Next experiment", "把下一步写清楚", "补对照、平衡批次、预设可证伪阈值，再进入下一轮。"]
+    ];
+    const workflowText = {
+      phylogeny: "FASTA → MAFFT / trimAl → IQ-TREE 3 或 MEGA → tree figure。",
+      alignment: "FASTA → MAFFT / pairwise alignment → alignment report。",
+      rnaseq: "FASTQ + STAR index/GTF → sorted BAM + gene counts。"
+    };
+    let current = 0;
+    let evidenceChoice = "pending";
+
+    function updateManifest() {
+      const select = document.querySelector("#workflow-select");
+      const workflow = current >= 2 ? select.value : "pending";
+      const stepNames = ["observation", "qc_calibration", "workflow_plan", "evidence_judgment", "next_experiment"];
+      const manifest = {
+        run_id: "demo-r01",
+        data: "illustrative",
+        step: stepNames[current],
+        workflow: workflow,
+        evidence_check: evidenceChoice,
+        decision: current === 4 ? "hold_for_evidence" : "pending"
+      };
+      document.querySelector("#manifest-preview").textContent = JSON.stringify(manifest, null, 2);
+    }
+
+    function setStep(next) {
+      current = Math.max(0, Math.min(steps.length - 1, next));
+      steps.forEach((step, index) => {
+        const active = index === current;
+        step.classList.toggle("active", active);
+        step.setAttribute("aria-selected", String(active));
+      });
+      stages.forEach((stage, index) => stage.classList.toggle("active", index === current));
+      document.querySelector("#stage-label").textContent = labels[current][0];
+      document.querySelector("#next-title").textContent = labels[current][1];
+      document.querySelector("#next-text").textContent = labels[current][2];
+      document.querySelector("#prev-step").disabled = current === 0;
+      document.querySelector("#next-step").textContent = current === 4 ? "回到观察 ↺" : "下一步 →";
+      updateManifest();
+    }
+
+    steps.forEach((step) => step.addEventListener("click", () => setStep(Number(step.dataset.step))));
+    document.querySelector("#prev-step").addEventListener("click", () => setStep(current - 1));
+    document.querySelector("#next-step").addEventListener("click", () => setStep(current === 4 ? 0 : current + 1));
+    document.querySelector("#workflow-select").addEventListener("change", (event) => {
+      document.querySelector("#workflow-plan-text").textContent = workflowText[event.target.value];
+      updateManifest();
+    });
+    document.querySelectorAll(".answer-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".answer-btn").forEach((item) => item.classList.remove("correct", "wrong"));
+        const kind = button.dataset.answer;
+        const feedback = document.querySelector("#evidence-feedback");
+        evidenceChoice = kind === "right" ? "2/2" : "0/2";
+        feedback.hidden = false;
+        feedback.className = "feedback" + (kind === "right" ? "" : " bad");
+        if (kind === "right") {
+          button.classList.add("correct");
+          feedback.innerHTML = "<strong>2 / 2 · 证据范围判断正确</strong><br>蛋白丰度是研究内测量值，STRING 连线来自外部数据库。可以区分“实测”与“外部关系”，也不把“证据不足”说成“线不存在”。";
+        } else if (kind === "wrong0") {
+          button.classList.add("wrong");
+          feedback.innerHTML = "<strong>0 / 2 · 把数据库关系当成本研究逐对实测</strong><br>图中连线来自外部数据库，材料没有提供逐对实验验证的记录。";
+        } else {
+          button.classList.add("wrong");
+          feedback.innerHTML = "<strong>0 / 2 · 从“未实测”跳到“完全不存在”</strong><br>材料不足以判断这些蛋白是否互作；正确结论是证据不足或限定在数据库关系层面。";
+        }
+        updateManifest();
+      });
+    });
+    document.querySelector("#export-json").addEventListener("click", () => {
+      const manifest = {
+        run_id: "demo-r01",
+        data: "illustrative",
+        steps: ["observation", "qc_calibration", "workflow_plan", "evidence_judgment", "next_experiment"],
+        workflow: document.querySelector("#workflow-select").value,
+        evidence_check: evidenceChoice,
+        decision: "hold_for_evidence",
+        next_experiment: [
+          "Add NTC and positive control to batch B2",
+          "Balance treated and control samples across B1/B2",
+          "Repeat independent readout with a pre-registered threshold",
+          "Store raw observations, QC flags, and evidence provenance in the manifest"
+        ],
+        notice: "Illustrative data only; no private laboratory records."
+      };
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "bio4science-demo-run.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+    setStep(0);
+  </script>
+</body>
+</html>

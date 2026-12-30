@@ -99,6 +99,18 @@
     .project-links .project-link{margin-top:0}
     .project-links .project-note{margin-top:0}
     .project-note{font:10.5px var(--mono);color:var(--muted);margin-top:15px}
+    .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .demo-tile{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .demo-tile:hover{transform:translateY(-4px);border-color:#a9c8bd;box-shadow:0 13px 25px rgba(20,45,47,.07)}
+    .demo-topline{display:flex;justify-content:space-between;gap:9px;border-bottom:1px solid var(--line);padding:10px 15px;color:var(--teal);font:10px var(--mono);letter-spacing:.07em}
+    .demo-art{height:108px;overflow:hidden;background:#eaf2ed}
+    .demo-art svg{display:block;width:100%;height:100%}
+    .demo-tile-body{padding:16px 17px 17px;display:flex;flex-direction:column;flex:1}
+    .demo-tile h3{margin:0 0 7px;font:700 24px/1.2 var(--serif);letter-spacing:-.025em}
+    .demo-tile p{margin:0 0 12px;color:#476365;font-size:13px;line-height:1.7;flex-grow:1}
+    .demo-tags{display:flex;flex-wrap:wrap;gap:5px}
+    .demo-tags span{padding:3px 6px;border-radius:3px;background:#eff3ed;color:var(--muted);font:10px var(--mono)}
+    .demo-open{margin-top:13px;color:var(--teal);font-size:12.5px;font-weight:650}
     .toolbox-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 45px;border-top:1px solid var(--line);padding-top:10px}
     .tool-group{border-bottom:1px solid var(--line);padding:18px 0 20px}
     .tool-group h3{font:600 11px var(--mono);letter-spacing:.1em;color:var(--teal);margin:0 0 9px;text-transform:uppercase}
@@ -118,7 +130,7 @@
       .hero{grid-template-columns:1fr;gap:43px;padding:55px 0 55px}.hero-side{justify-content:flex-start}.identity-card{width:245px;box-shadow:12px 12px 0 #e6ece5}
       .section{padding-top:53px}.section-head{grid-template-columns:1fr;gap:5px}.kicker{padding-top:0}
       .about-grid{grid-template-columns:1fr;gap:27px}
-      .filters{margin-left:0}.project-grid{grid-template-columns:repeat(2,1fr)}
+      .filters{margin-left:0}.project-grid{grid-template-columns:repeat(2,1fr)}.demo-grid{grid-template-columns:1fr}
       .closing{align-items:flex-start;flex-direction:column}
     }
     @media (max-width:560px){
@@ -160,6 +172,7 @@
         <div class="cta-row">
           <a class="btn primary" href="#work">看看我在做什么 <span>↓</span></a>
           <a class="btn ghost" href="paper-evidence/">打开 Paper Evidence <span>↗</span></a>
+          <a class="btn ghost" href="#demos">交互演示 <span>↓</span></a>
         </div>
         <ul class="focus-list" aria-label="研究关键词">
           <li>未知病原受体发现</li>
@@ -301,9 +314,80 @@
       </div>
     </section>
 
+    <section class="wrap section reveal" id="demos">
+      <div class="section-head">
+        <span class="kicker">03 / Interactive demos</span>
+        <div><h2>可以点开的概念 Demo</h2><p class="section-intro">把 MagicMirror、Kawen OS 与 Bio4Science 的产品和 Agent 思路做成公开安全的前端交互原型；全部使用示例数据。</p></div>
+      </div>
+      <div class="demo-grid">
+        <a class="demo-tile" href="bio4science/">
+          <div class="demo-topline"><span>BIO4SCIENCE · RESEARCH LOOP</span><span>OPEN ↗</span></div>
+          <div class="demo-art">
+            <svg viewBox="0 0 360 108" role="img" aria-label="Bio4Science 科研闭环示意图">
+              <rect width="360" height="108" fill="#e7f1ed"/>
+              <path d="M54 54h54M133 54h50M206 54h49M278 54c22 0 28 27 8 36H74" fill="none" stroke="#5e9588" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="4 5"/>
+              <circle cx="45" cy="54" r="17" fill="#173b43"/><path d="M38 54h14M45 47v14" stroke="#b2dfd1" stroke-width="2.5" stroke-linecap="round"/>
+              <rect x="111" y="34" width="47" height="40" rx="8" fill="#087366"/><path d="M123 46h22M123 54h16M123 62h20" stroke="#d6eee6" stroke-width="2.4" stroke-linecap="round"/>
+              <rect x="184" y="34" width="45" height="40" rx="8" fill="#fff" stroke="#b7d2c7"/><circle cx="206" cy="54" r="9" fill="none" stroke="#d77842" stroke-width="3"/><path d="M206 45v-7M206 70v-7" stroke="#d77842" stroke-width="3" stroke-linecap="round"/>
+              <rect x="254" y="34" width="45" height="40" rx="8" fill="#173b43"/><path d="M266 47h20M266 55h14M266 63h20" stroke="#a9d8c9" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="demo-tile-body">
+            <h3>Bio4Science Loop</h3>
+            <p>把原始实验观察、质控、工作流计划、证据判读与下一步实验放进同一条可回放的科研闭环。</p>
+            <div class="demo-tags"><span>Evidence</span><span>QC</span><span>Workflow</span><span>Next experiment</span></div>
+            <span class="demo-open">打开演示 ↗</span>
+          </div>
+        </a>
+
+        <a class="demo-tile" href="magicmirror/">
+          <div class="demo-topline"><span>MAGICMIRROR · AI WARDROBE</span><span>OPEN ↗</span></div>
+          <div class="demo-art">
+            <svg viewBox="0 0 360 108" role="img" aria-label="MagicMirror 衣橱概念示意图">
+              <rect width="360" height="108" fill="#f0ece5"/>
+              <rect x="40" y="29" width="52" height="52" rx="8" fill="#173b43"/>
+              <path d="M66 38l19 12-6 22H53l-6-22z" fill="#d7ae7f"/>
+              <circle cx="125" cy="55" r="22" fill="#9fbcaf"/><path d="M115 61c8-16 13-16 20 0" fill="none" stroke="#f3f7f1" stroke-width="2.6"/>
+              <rect x="171" y="31" width="31" height="47" rx="15" fill="#d98d64"/>
+              <rect x="221" y="26" width="68" height="54" rx="7" fill="#fffefa" stroke="#cbd7d0"/>
+              <circle cx="238" cy="44" r="6" fill="#d77842"/><circle cx="258" cy="44" r="6" fill="#087366"/><circle cx="278" cy="44" r="6" fill="#d4ae7d"/>
+              <path d="M236 66h37" stroke="#b2c2ba" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="demo-tile-body">
+            <h3>MagicMirror</h3>
+            <p>一个可交互的 AI 衣橱概念：场景选择、示例衣物、解释性推荐、评分拆解与反馈学习。</p>
+            <div class="demo-tags"><span>SwiftUI</span><span>Go</span><span>Explainable</span><span>Wardrobe</span></div>
+            <span class="demo-open">打开演示 ↗</span>
+          </div>
+        </a>
+
+        <a class="demo-tile" href="kawen/">
+          <div class="demo-topline"><span>KAWEN OS · CONTINUITY OS</span><span>OPEN ↗</span></div>
+          <div class="demo-art">
+            <svg viewBox="0 0 360 108" role="img" aria-label="Kawen OS 记忆与 Agent 系统示意图">
+              <rect width="360" height="108" fill="#e9e8f1"/>
+              <circle cx="112" cy="54" r="34" fill="none" stroke="#8e8bad" stroke-width="1.5" stroke-dasharray="4 5"/>
+              <path d="M112 54L55 32M112 54l70-14M112 54l-37 32M112 54l64 30" stroke="#8e8bad" stroke-width="2"/>
+              <circle cx="112" cy="54" r="17" fill="#173b43"/><path d="M104 54h16M112 46v16" stroke="#bce3d5" stroke-width="2.3" stroke-linecap="round"/>
+              <circle cx="55" cy="32" r="9" fill="#c38f66"/><circle cx="182" cy="40" r="7" fill="#7c9d92"/><circle cx="75" cy="86" r="7" fill="#7c9d92"/><circle cx="176" cy="84" r="10" fill="#c38f66"/>
+              <rect x="244" y="28" width="76" height="51" rx="7" fill="#fffefa" stroke="#cdd3d7"/>
+              <path d="M258 42h45M258 53h29M258 64h38" stroke="#a9b8bc" stroke-width="3" stroke-linecap="round"/><circle cx="307" cy="43" r="4" fill="#087366"/>
+            </svg>
+          </div>
+          <div class="demo-tile-body">
+            <h3>Kawen OS</h3>
+            <p>从每日态势板到 Agent 分工、待你判断与夜间收口，展示人类审批边界和连续性优先的 AI 工作方式。</p>
+            <div class="demo-tags"><span>Agents</span><span>Memory</span><span>Human-in-the-loop</span><span>SQLite</span></div>
+            <span class="demo-open">打开演示 ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <section class="wrap section reveal" id="toolbox">
       <div class="section-head">
-        <span class="kicker">03 / Toolbox</span>
+        <span class="kicker">04 / Toolbox</span>
         <div><h2>我的日常工具箱</h2><p class="section-intro">拿来解决问题的工具不一定要复杂，但一定要顺手、可复现、能解释清楚。</p></div>
       </div>
       <div class="toolbox-grid">

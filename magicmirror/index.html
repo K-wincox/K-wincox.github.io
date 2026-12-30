@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MagicMirror — a public-safe interactive concept demo of an AI-first digital wardrobe with explainable recommendations, feedback, and multi-client architecture.">
+  <title>MagicMirror · AI Wardrobe Demo</title>
+  <link rel="stylesheet" href="../demo-shared.css">
+  <style>
+    .hero { padding: 62px 0 32px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 38px; align-items: end; }
+    h1 { margin: 0; font: 700 clamp(35px, 5vw, 58px)/1.16 var(--serif); letter-spacing: -0.045em; }
+    h1 em { display: block; color: var(--teal); font-style: normal; }
+    .lead { max-width: 680px; margin: 21px 0 0; color: #365254; font-size: 15.5px; }
+    .hero-note { margin-bottom: 4px; }
+    .app-shell { display: grid; grid-template-columns: 322px minmax(0, 1fr); gap: 17px; align-items: stretch; }
+    .today-panel { display: flex; flex-direction: column; }
+    .panel-kicker { margin: 0 0 11px; color: var(--teal); font: 600 10px var(--mono); letter-spacing: 0.12em; }
+    .scenario-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 15px; }
+    .scenario-btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; color: var(--muted); font-size: 12px; }
+    .scenario-btn:hover { border-color: #9bc1b5; color: var(--teal); }
+    .scenario-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .pref-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid #e5ebe6; border-bottom: 1px solid #e5ebe6; margin-bottom: 13px; }
+    .pref-row label { color: var(--muted); font-size: 12px; }
+    .pref-row select { border: 1px solid var(--line); border-radius: 6px; background: #fff; padding: 6px 8px; color: var(--ink); font-size: 12px; }
+    .weather-strip { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; color: var(--muted); font: 10.5px var(--mono); }
+    .weather-strip span:first-child { color: var(--teal); }
+    .today-panel .demo-btn { width: 100%; }
+    .small-note { margin: auto 0 0; padding-top: 15px; color: var(--muted); font-size: 11.5px; line-height: 1.65; }
+    .result-panel { border: 1px solid var(--line); border-radius: 10px; background: #f9fbf7; padding: 21px; }
+    .result-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 15px; }
+    .result-head h2 { margin: 0; font: 700 26px/1.25 var(--serif); letter-spacing: -0.03em; }
+    .outfit-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; min-height: 135px; }
+    .outfit-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 128px; border: 1px solid #dce6df; border-radius: 8px; background: #fffefa; padding: 10px 7px; text-align: center; animation: rise 0.35s ease both; }
+    .outfit-item:nth-child(2) { animation-delay: .04s; }
+    .outfit-item:nth-child(3) { animation-delay: .08s; }
+    .outfit-item:nth-child(4) { animation-delay: .12s; }
+    .outfit-item:nth-child(5) { animation-delay: .16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+    .garment-icon { width: 55px; height: 55px; display: grid; place-items: center; border-radius: 12px; background: #edf3ef; color: #50666b; }
+    .garment-icon svg { width: 46px; height: 46px; display: block; }
+    .outfit-item strong { font-size: 11.5px; line-height: 1.4; }
+    .outfit-item span { color: var(--muted); font: 10px var(--mono); }
+    .empty-outfit { grid-column: 1 / -1; display: grid; place-items: center; border: 1px dashed #c9d9d0; border-radius: 8px; color: var(--muted); font-size: 12px; min-height: 128px; }
+    .explain-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; border-top: 1px solid #dfe8e1; margin-top: 18px; padding-top: 15px; }
+    .explain-grid h3 { margin: 0 0 8px; color: var(--teal); font: 600 10.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .explain-grid ul { margin: 0; padding-left: 17px; color: #365653; font-size: 12px; line-height: 1.75; }
+    .score-row { display: grid; grid-template-columns: 74px 1fr 30px; gap: 8px; align-items: center; margin: 8px 0; color: var(--muted); font-size: 11px; }
+    .score-bar { height: 6px; border-radius: 999px; background: #e3ece6; overflow: hidden; }
+    .score-bar i { display: block; height: 100%; border-radius: inherit; background: var(--teal); transition: width 0.4s ease; }
+    .score-row b { color: var(--ink); font: 10px var(--mono); text-align: right; }
+    .wardrobe-panel { margin-top: 24px; }
+    .section-row { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; align-items: baseline; margin-bottom: 12px; }
+    .section-row h2 { margin: 0; font: 700 25px/1.3 var(--serif); letter-spacing: -0.025em; }
+    .section-row span { color: var(--muted); font: 10.5px var(--mono); }
+    .wardrobe-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; }
+    .wardrobe-item { border: 1px solid var(--line); border-radius: 8px; background: var(--card); padding: 10px 7px 9px; text-align: center; }
+    .wardrobe-item .garment-icon { width: 48px; height: 48px; margin: 0 auto 8px; }
+    .wardrobe-item .garment-icon svg { width: 40px; height: 40px; }
+    .wardrobe-item strong { display: block; font-size: 11px; line-height: 1.4; }
+    .wardrobe-item small { display: block; margin-top: 3px; color: var(--muted); font: 9.5px var(--mono); }
+    .wardrobe-item .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(20,45,47,.15); margin-right: 4px; vertical-align: -1px; }
+    .feedback-panel { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; margin-top: 16px; border: 1px solid var(--line); border-radius: 9px; background: #f1f7f3; padding: 14px 17px; }
+    .feedback-panel h3 { margin: 0; font-size: 13px; }
+    .feedback-buttons { display: flex; gap: 7px; flex-wrap: wrap; }
+    .feedback-btn { border: 1px solid #bfd6ca; border-radius: 999px; background: #fff; padding: 6px 12px; color: #38605a; font-size: 11.5px; }
+    .feedback-btn:hover { background: #e3f1e8; }
+    .feedback-message { flex: 1; min-width: 180px; margin: 0; color: var(--muted); font-size: 11.5px; }
+    .architecture { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 32px; align-items: center; border-top: 1px solid var(--line); margin-top: 37px; padding-top: 26px; }
+    .architecture h2 { margin: 0 0 8px; font: 700 28px/1.25 var(--serif); letter-spacing: -0.03em; }
+    .architecture p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+    .arch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .arch-grid div { border: 1px solid var(--line); border-radius: 7px; background: var(--card); padding: 10px 9px; text-align: center; font: 10px var(--mono); color: #3e5b5e; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 43px; }
+      .app-shell { grid-template-columns: 1fr; }
+      .wardrobe-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .outfit-grid { grid-template-columns: repeat(2, 1fr); }
+      .outfit-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .explain-grid, .architecture { grid-template-columns: 1fr; gap: 20px; }
+      .wardrobe-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-grid { grid-template-columns: repeat(2, 1fr); }
+      .result-panel { padding: 17px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="demo-top">
+    <div class="wrap demo-nav">
+      <a class="demo-brand" href="../">
+        <span class="demo-mark">MM</span>
+        <span>MagicMirror<small>AI WARDROBE · CONCEPT DEMO</small></span>
+      </a>
+      <nav class="demo-links" aria-label="演示导航">
+        <a href="../">主页</a>
+        <a href="../bio4science/" class="hide-small">Bio4Science</a>
+        <a href="../kawen/" class="hide-small">Kawen OS</a>
+        <a href="../paper-evidence/" class="hide-small">Paper Evidence</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="demo-kicker">MagicMirror · AI-first digital wardrobe</p>
+        <h1>今天穿什么？<em>让 AI 从你的衣柜里给出理由。</em></h1>
+        <p class="lead">一个多端穿搭助手的公开安全切片：示例衣柜、场景选择、解释性推荐、评分拆解与反馈学习。重点是“为什么推荐”，而不是把衣服堆成一张图片。</p>
+      </div>
+      <div class="hero-note demo-note">
+        <b>Illustrative wardrobe only.</b> 所有单品均为合成示例，不含个人照片、真实衣柜或私人数据；页面不连接后端。
+      </div>
+    </section>
+
+    <section class="app-shell" aria-label="MagicMirror interactive concept demo">
+      <aside class="today-panel demo-card">
+        <p class="panel-kicker">TODAY / CONTEXT</p>
+        <div class="scenario-row" role="group" aria-label="选择场景">
+          <button class="scenario-btn active" data-scenario="commute" type="button">通勤</button>
+          <button class="scenario-btn" data-scenario="meeting" type="button">会议</button>
+          <button class="scenario-btn" data-scenario="weekend" type="button">周末</button>
+          <button class="scenario-btn" data-scenario="rainy" type="button">雨雪</button>
+        </div>
+        <div class="pref-row">
+          <label for="style-select">偏好风格</label>
+          <select id="style-select">
+            <option value="clean">简洁</option>
+            <option value="relaxed">松弛</option>
+            <option value="formal">正式</option>
+          </select>
+        </div>
+        <div class="weather-strip"><span>北京 · 晴间多云 · 18°C</span><span>全天 · 可叠穿</span></div>
+        <button id="generate" class="demo-btn primary" type="button">生成今天的搭配 <span>→</span></button>
+        <p id="today-note" class="small-note">选择场景后点击生成，右侧会给出搭配、理由与评分拆解。</p>
+      </aside>
+
+      <section class="result-panel" aria-live="polite">
+        <div class="result-head">
+          <div>
+            <p class="panel-kicker">OUTFIT RESULT</p>
+            <h2 id="outfit-title">等待生成</h2>
+          </div>
+          <span id="outfit-badge" class="demo-chip">DEMO</span>
+        </div>
+        <div id="outfit-grid" class="outfit-grid">
+          <div class="empty-outfit">从左侧选择一个场景，生成一套示例搭配。</div>
+        </div>
+        <div class="explain-grid">
+          <div>
+            <h3>推荐理由</h3>
+            <ul id="reasons"><li>推荐会同时解释场景、比例、舒适度与色彩。</li></ul>
+          </div>
+          <div>
+            <h3>评分拆解</h3>
+            <div id="scores"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="wardrobe-panel">
+      <div class="section-row">
+        <h2>示例衣柜</h2>
+        <span>7 件示意单品 · 无真实衣物照片</span>
+      </div>
+      <div id="wardrobe-grid" class="wardrobe-grid"></div>
+    </section>
+
+    <section class="feedback-panel" aria-label="反馈学习演示">
+      <h3>反馈学习</h3>
+      <div class="feedback-buttons">
+        <button class="feedback-btn" data-feedback="like" type="button">喜欢</button>
+        <button class="feedback-btn" data-feedback="formal" type="button">太正式</button>
+        <button class="feedback-btn" data-feedback="swap" type="button">换一件</button>
+      </div>
+      <p id="feedback-message" class="feedback-message">点击反馈，样例引擎会展示“学到了什么”。</p>
+    </section>
+
+    <section class="architecture">
+      <div>
+        <p class="demo-kicker">Multi-client architecture</p>
+        <h2>一套 API，多端共享。</h2>
+        <p>MagicMirror 的产品方向是 iOS-first 的数字衣柜：客户端负责拍照、展示与反馈，Go API 负责数据、账号、推荐与任务编排。页面展示的是公开安全的前端切片，不包含私有后端与真实用户数据。</p>
+      </div>
+      <div class="arch-grid" aria-label="技术架构">
+        <div>SwiftUI / iOS</div>
+        <div>Flutter / Android</div>
+        <div>Web PWA</div>
+        <div>Go /v1 API</div>
+        <div>PostgreSQL</div>
+        <div>Provider adapters</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="wrap demo-footer-row">
+      <span>MagicMirror · Public-safe concept demo · Illustrative wardrobe only</span>
+      <span><a href="../">主页</a> · <a href="../bio4science/">Bio4Science</a> · <a href="../kawen/">Kawen OS</a> · <a href="../paper-evidence/">Paper Evidence</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const items = [
+      { id: "linen-shirt", name: "白色亚麻衬衫", category: "上装", color: "#f0ece2", icon: "shirt", tags: ["通勤", "叠穿"] },
+      { id: "sage-knit", name: "鼠尾草针织衫", category: "上装", color: "#94b2a4", icon: "shirt", tags: ["柔和", "会议"] },
+      { id: "navy-blazer", name: "藏青西装外套", category: "外套", color: "#243c47", icon: "coat", tags: ["正式", "会议"] },
+      { id: "charcoal-trousers", name: "炭灰直筒裤", category: "下装", color: "#59656d", icon: "pants", tags: ["百搭", "利落"] },
+      { id: "beige-trench", name: "米色风衣", category: "外套", color: "#c8b292", icon: "coat", tags: ["防风", "通勤"] },
+      { id: "white-sneakers", name: "白色运动鞋", category: "鞋履", color: "#eceee8", icon: "shoes", tags: ["轻便", "周末"] },
+      { id: "brown-tote", name: "棕色托特包", category: "包袋", color: "#9a6b49", icon: "bag", tags: ["容量", "通勤"] }
+    ];
+
+    const scenarios = {
+      commute: {
+        label: "通勤",
+        title: "利落但不板正的上班搭配",
+        items: ["linen-shirt", "charcoal-trousers", "beige-trench", "white-sneakers", "brown-tote"],
+        reasons: ["亚麻衬衫 + 直筒裤保持利落比例，适合全天通勤。", "风衣应对早晚温差，低饱和米色不抢内搭层次。", "棕色调托特包与整体配色呼应，容量也够日常工作。"],
+        scores: [["场景匹配", 92], ["舒适度", 88], ["色彩协调", 86], ["衣柜复用", 81]]
+      },
+      meeting: {
+        label: "会议",
+        title: "可信但不沉闷的会议搭配",
+        items: ["sage-knit", "charcoal-trousers", "navy-blazer", "brown-tote"],
+        reasons: ["藏青西装外套建立正式轮廓，鼠尾草针织中和距离感。", "炭灰直筒裤与低饱和上装保持克制，不显得过度用力。", "托特包容纳电脑与文件，比例上不打断纵向线条。"],
+        scores: [["场景匹配", 94], ["置信度", 91], ["色彩协调", 89], ["舒适度", 78]]
+      },
+      weekend: {
+        label: "周末",
+        title: "轻量、松弛的周末搭配",
+        items: ["linen-shirt", "charcoal-trousers", "white-sneakers", "brown-tote"],
+        reasons: ["保留衬衫的干净轮廓，同时用运动鞋降低正式度。", "米白 + 炭灰的对比让周末搭配不显松散。", "同一批基础单品复用率高，不需要额外购入。"],
+        scores: [["场景匹配", 90], ["舒适度", 94], ["色彩协调", 84], ["衣柜复用", 90]]
+      },
+      rainy: {
+        label: "雨雪",
+        title: "防风防潮的雨雪搭配",
+        items: ["sage-knit", "charcoal-trousers", "beige-trench", "white-sneakers", "brown-tote"],
+        reasons: ["风衣作为外层先防泼水与防风，针织作为可脱卸中层。", "直筒裤避免拖地，运动鞋方便在室内外切换。", "阴雨天气压低饱和度，鼠尾草绿与米色更容易保持干净感。"],
+        scores: [["场景匹配", 88], ["防护度", 90], ["色彩协调", 82], ["舒适度", 80]]
+      }
+    };
+
+    const iconPaths = {
+      shirt: '<path d="M12 7l5-3h6l5 3 6 7-4 3v16H13V17l-4-3z" fill="currentColor"/><path d="M17 4l3 5 3-5" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="1.5"/>',
+      coat: '<path d="M13 5l7 4 7-4 7 8-4 4v16H9V17l-4-4z" fill="currentColor"/><path d="M20 9v24M15 19h10" stroke="#fff" stroke-opacity=".45" stroke-width="1.3"/><circle cx="20" cy="24" r="1" fill="#fff" opacity=".8"/>',
+      pants: '<path d="M12 4h16l-2 28h-5l-1-17-1 17h-5z" fill="currentColor"/><path d="M20 4v12M12 9h16" stroke="#fff" stroke-opacity=".45" stroke-width="1.3"/>',
+      shoes: '<path d="M7 22h9l4-8 5 3 8 7v5H6v-4z" fill="currentColor"/><path d="M18 18l4 3M20 15l5 4" stroke="#fff" stroke-opacity=".5" stroke-width="1.3"/>',
+      bag: '<path d="M10 14h20l2 20H8z" fill="currentColor"/><path d="M15 14a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="2.2"/>'
+    };
+
+    let currentScenario = "commute";
+    const itemMap = new Map(items.map((item) => [item.id, item]));
+
+    function iconSvg(type, color) {
+      return `<div class="garment-icon" style="color:${color}"><svg viewBox="0 0 40 40" aria-hidden="true">${iconPaths[type]}</svg></div>`;
+    }
+
+    function renderWardrobe() {
+      document.querySelector("#wardrobe-grid").innerHTML = items.map((item) => `
+        <div class="wardrobe-item">
+          ${iconSvg(item.icon, item.color)}
+          <strong>${item.name}</strong>
+          <small><i class="swatch" style="background:${item.color}"></i>${item.category}</small>
+        </div>`).join("");
+    }
+
+    function renderOutfit() {
+      const scenario = scenarios[currentScenario];
+      const style = document.querySelector("#style-select").value;
+      const styleLabel = { clean: "简洁", relaxed: "松弛", formal: "正式" }[style];
+      document.querySelector("#outfit-title").textContent = scenario.title;
+      document.querySelector("#outfit-badge").textContent = `${scenario.label} · ${styleLabel}`;
+      document.querySelector("#outfit-grid").innerHTML = scenario.items.map((id) => {
+        const item = itemMap.get(id);
+        return `<div class="outfit-item">${iconSvg(item.icon, item.color)}<strong>${item.name}</strong><span>${item.category}</span></div>`;
+      }).join("");
+      document.querySelector("#reasons").innerHTML = scenario.reasons.map((reason) => `<li>${reason}</li>`).join("");
+      document.querySelector("#scores").innerHTML = scenario.scores.map(([name, score]) => `
+        <div class="score-row"><span>${name}</span><div class="score-bar"><i style="width:${score}%"></i></div><b>${score}</b></div>`).join("");
+      document.querySelector("#today-note").textContent = `已生成“${scenario.label} · ${styleLabel}”示例搭配；所有单品均来自示例衣柜。`;
+    }
+
+    document.querySelectorAll(".scenario-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        currentScenario = button.dataset.scenario;
+        document.querySelectorAll(".scenario-btn").forEach((item) => item.classList.toggle("active", item === button));
+        renderOutfit();
+      });
+    });
+    document.querySelector("#generate").addEventListener("click", renderOutfit);
+    document.querySelector("#style-select").addEventListener("change", renderOutfit);
+    document.querySelectorAll(".feedback-btn").forEach((button) => {
+      button.addEventListener("click", () => {
+        const message = document.querySelector("#feedback-message");
+        if (button.dataset.feedback === "like") {
+          message.textContent = "已记录示例反馈：保留“低饱和 + 干净线条”的组合。";
+        } else if (button.dataset.feedback === "formal") {
+          currentScenario = "weekend";
+          document.querySelector("#style-select").value = "relaxed";
+          document.querySelectorAll(".scenario-btn").forEach((item) => item.classList.toggle("active", item.dataset.scenario === currentScenario));
+          renderOutfit();
+          message.textContent = "已记录“太正式”：样例引擎切换到更松弛的周末场景。";
+        } else {
+          const keys = Object.keys(scenarios);
+          currentScenario = keys[(keys.indexOf(currentScenario) + 1) % keys.length];
+          document.querySelectorAll(".scenario-btn").forEach((item) => item.classList.toggle("active", item.dataset.scenario === currentScenario));
+          renderOutfit();
+          message.textContent = `已进入下一组示例搭配：${scenarios[currentScenario].label}。`;
+        }
+      });
+    });
+    renderWardrobe();
+    renderOutfit();
+  </script>
+</body>
+</html>

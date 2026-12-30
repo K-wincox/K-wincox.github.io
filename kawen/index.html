@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kawen OS — a public-safe interactive concept demo of a continuity-first personal AI operating system with a Daily Situation Board, agent workflow, human decision queue, and night closeout.">
+  <title>Kawen OS · Continuity-First AI Demo</title>
+  <link rel="stylesheet" href="../demo-shared.css">
+  <style>
+    .hero { padding: 62px 0 32px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 38px; align-items: end; }
+    h1 { margin: 0; font: 700 clamp(35px, 5vw, 58px)/1.16 var(--serif); letter-spacing: -0.045em; }
+    h1 em { display: block; color: var(--teal); font-style: normal; }
+    .lead { max-width: 690px; margin: 21px 0 0; color: #365254; font-size: 15.5px; }
+    .hero-note { margin-bottom: 4px; }
+    .os-shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 11px; overflow: hidden; background: var(--card); }
+    .os-side { background: var(--navy); color: #d8e8e8; padding: 22px 16px 18px; display: flex; flex-direction: column; }
+    .side-kicker { margin: 0 0 16px; color: #91cfbf; font: 600 10px var(--mono); letter-spacing: 0.11em; }
+    .side-tabs { display: grid; gap: 6px; }
+    .side-tab { display: flex; align-items: center; gap: 10px; width: 100%; border: 1px solid transparent; border-radius: 7px; padding: 10px 10px; background: transparent; color: #b9d0d2; text-align: left; font-size: 12.5px; }
+    .side-tab span { color: #74999a; font: 10px var(--mono); }
+    .side-tab:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .side-tab.active { background: #e4f3ed; border-color: #b2d9cd; color: var(--navy); font-weight: 650; }
+    .side-tab.active span { color: var(--teal); }
+    .side-gate { margin-top: auto; border-top: 1px solid rgba(255,255,255,.13); padding-top: 15px; }
+    .side-gate b { display: block; color: #a9e1d2; font-size: 11px; margin-bottom: 5px; }
+    .side-gate p { margin: 0; color: #bdd3d4; font-size: 10.5px; line-height: 1.65; }
+    .os-main { padding: 24px 25px 22px; min-height: 480px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .view-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 17px; }
+    .view-kicker { margin: 0 0 5px; color: var(--teal); font: 600 10px var(--mono); letter-spacing: 0.1em; }
+    .view h2 { margin: 0; font: 700 26px/1.25 var(--serif); letter-spacing: -0.03em; }
+    .view-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .domain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 18px; }
+    .domain { border: 1px solid #e0e8e2; border-radius: 7px; padding: 11px 10px; background: #f8fbf8; }
+    .domain b { display: block; margin-bottom: 5px; color: var(--ink); font-size: 12px; }
+    .domain strong { display: block; color: var(--teal); font: 700 16px/1.2 var(--serif); }
+    .domain span { display: block; margin-top: 4px; color: var(--muted); font-size: 10.5px; line-height: 1.5; }
+    .board-section { border-top: 1px solid #e2e9e4; padding-top: 14px; margin-top: 14px; }
+    .board-section h3 { margin: 0 0 9px; color: var(--teal); font: 600 10.5px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+    .candidate { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 11px; align-items: center; border: 1px solid #e4ebe6; border-radius: 7px; background: #fff; padding: 10px 11px; margin-bottom: 7px; }
+    .candidate .num { color: #8ba29f; font: 10px var(--mono); }
+    .candidate strong { display: block; font-size: 12.5px; }
+    .candidate small { display: block; margin-top: 2px; color: var(--muted); font-size: 10.5px; }
+    .candidate.selected { border-color: #83bca9; background: #eff8f4; }
+    .mini-btn { border: 1px solid #c8dad1; border-radius: 999px; padding: 5px 10px; background: #fff; color: #37615b; font-size: 10.5px; }
+    .mini-btn:hover { background: #e8f5ef; }
+    .mini-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .board-status { display: flex; align-items: center; justify-content: space-between; gap: 11px; flex-wrap: wrap; margin-top: 12px; color: var(--muted); font-size: 11.5px; }
+    .board-status strong { color: var(--teal); }
+    .agent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .agent-card { border: 1px solid #e0e8e2; border-radius: 8px; padding: 13px 12px; background: #fbfcf9; }
+    .agent-card .agent-role { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .agent-role strong { font-size: 12.5px; }
+    .agent-role span { color: var(--teal); font: 10px var(--mono); }
+    .agent-card p { margin: 0 0 10px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    .agent-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 5px; }
+    .agent-steps li { display: flex; align-items: center; gap: 7px; color: #728886; font-size: 10.5px; }
+    .agent-steps li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #c5d6ce; }
+    .agent-steps li.done { color: var(--ink); }
+    .agent-steps li.done::before { background: var(--teal); }
+    .workflow-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-top: 1px solid #e3eae5; padding-top: 14px; }
+    .workflow-bar p { margin: 0; color: var(--muted); font-size: 11.5px; }
+    .decision-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; border: 1px solid #e1e9e3; border-radius: 7px; background: #fbfcf9; padding: 12px 13px; margin-bottom: 8px; }
+    .decision-row strong { display: block; font-size: 12.5px; }
+    .decision-row small { display: block; margin-top: 2px; color: var(--muted); font-size: 10.5px; }
+    .decision-actions { display: flex; align-items: center; gap: 6px; }
+    .decision-state { display: inline-block; margin-top: 6px; color: #8b5d3b; font: 10px var(--mono); }
+    .decision-state.approved { color: var(--teal); }
+    .decision-state.held { color: #8b5d3b; }
+    .audit-log { margin-top: 16px; border-left: 3px solid var(--teal); background: #eff7f3; padding: 11px 13px; color: #3a5c58; font-size: 11.5px; line-height: 1.7; }
+    .night-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .night-card { border: 1px solid #e0e8e2; border-radius: 8px; background: #fbfcf9; padding: 15px; }
+    .night-card h3 { margin: 0 0 8px; font-size: 13px; }
+    .night-card ul { margin: 0; padding-left: 17px; color: #45635f; font-size: 11.5px; line-height: 1.75; }
+    .night-card p { margin: 0 0 12px; color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+    .night-card .demo-chip { margin-bottom: 8px; }
+    .layer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 28px; }
+    .layer { border-top: 2px solid var(--teal); padding-top: 10px; }
+    .layer span { color: var(--teal); font: 600 10px var(--mono); }
+    .layer h3 { margin: 5px 0 4px; font-size: 13px; }
+    .layer p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+    @media (max-width: 1000px) {
+      .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 43px; }
+      .domain-grid { grid-template-columns: repeat(2, 1fr); }
+      .agent-grid, .layer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .os-shell { grid-template-columns: 1fr; }
+      .os-side { padding: 16px 13px; }
+      .side-tabs { grid-template-columns: repeat(2, 1fr); }
+      .side-gate { margin-top: 14px; }
+      .os-main { padding: 18px 15px 17px; min-height: auto; }
+      .night-grid { grid-template-columns: 1fr; }
+      .candidate { grid-template-columns: 24px minmax(0, 1fr); }
+      .candidate .mini-btn { grid-column: 2; justify-self: start; }
+      .decision-row { grid-template-columns: 1fr; }
+      .layer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="demo-top">
+    <div class="wrap demo-nav">
+      <a class="demo-brand" href="../">
+        <span class="demo-mark">K</span>
+        <span>Kawen OS<small>CONTINUITY-FIRST AI · CONCEPT DEMO</small></span>
+      </a>
+      <nav class="demo-links" aria-label="演示导航">
+        <a href="../">主页</a>
+        <a href="../bio4science/" class="hide-small">Bio4Science</a>
+        <a href="../magicmirror/" class="hide-small">MagicMirror</a>
+        <a href="../paper-evidence/" class="hide-small">Paper Evidence</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="demo-kicker">Kawen OS · Continuity-first personal AI operating system</p>
+        <h1>不是从零开始，<em>而是接着昨天继续。</em></h1>
+        <p class="lead">一个围绕长期记忆、日常节律和人类审批展开的个人 AI 操作系统概念：先呈现态势，再给出候选，最后由你确认今天的运行方式。</p>
+      </div>
+      <div class="hero-note demo-note">
+        <b>Illustrative workspace only.</b> 这里的板块、任务与记录均为合成示例；不包含私人日记、真实记忆、账号凭据或生产数据。
+      </div>
+    </section>
+
+    <section class="os-shell" aria-label="Kawen OS interactive concept demo">
+      <aside class="os-side">
+        <p class="side-kicker">KAWEN CORE · LOCAL-FIRST</p>
+        <div class="side-tabs" role="tablist" aria-label="Kawen OS views">
+          <button class="side-tab active" role="tab" aria-selected="true" data-view="morning"><span>01</span>晨间态势板</button>
+          <button class="side-tab" role="tab" aria-selected="false" data-view="agents"><span>02</span>Agent 工作流</button>
+          <button class="side-tab" role="tab" aria-selected="false" data-view="decisions"><span>03</span>待你判断</button>
+          <button class="side-tab" role="tab" aria-selected="false" data-view="night"><span>04</span>夜间收口</button>
+        </div>
+        <div class="side-gate">
+          <b>HUMAN APPROVAL GATE</b>
+          <p>高风险动作默认暂停；记忆写入、对外发送和计划确认都要回到人。</p>
+        </div>
+      </aside>
+
+      <div class="os-main">
+        <section class="view active" data-view="morning" role="tabpanel">
+          <div class="view-head">
+            <div>
+              <p class="view-kicker">DAILY SITUATION BOARD · 2026.12.30 · SAMPLE</p>
+              <h2>先看清今天，再决定主线。</h2>
+              <p>不是把待办堆起来，而是先汇总状态、约束和异常。</p>
+            </div>
+            <span class="demo-chip">示例工作区</span>
+          </div>
+          <div class="domain-grid">
+            <div class="domain"><b>Research</b><strong>2 条线索</strong><span>1 项已确认 · 1 项待复核</span></div>
+            <div class="domain"><b>Writing</b><strong>1 份草稿</strong><span>等待人工审阅</span></div>
+            <div class="domain"><b>Learning</b><strong>1 个主题</strong><span>2 个新问题待继续</span></div>
+            <div class="domain"><b>Rhythm</b><strong>已开场</strong><span>夜间收口尚未确认</span></div>
+          </div>
+          <div class="board-section">
+            <h3>Today's candidates · 今日主线程候选</h3>
+            <div class="candidate" data-candidate="c1">
+              <span class="num">A1</span>
+              <div><strong>整理证据判读的失败案例</strong><small>高连续性 · 需要关注证据范围与反例</small></div>
+              <button class="mini-btn" type="button">选为主线</button>
+            </div>
+            <div class="candidate" data-candidate="c2">
+              <span class="num">A2</span>
+              <div><strong>推进工作流计划的输入契约</strong><small>可并行 · 依赖工具链检查</small></div>
+              <button class="mini-btn" type="button">选为主线</button>
+            </div>
+            <div class="candidate" data-candidate="c3">
+              <span class="num">A3</span>
+              <div><strong>写一页方法反思</strong><small>需要专注时段 · 可延后到本周</small></div>
+              <button class="mini-btn" type="button">选为主线</button>
+            </div>
+          </div>
+          <div class="board-status">
+            <span id="morning-status">今日主线程：<strong>尚未确认</strong></span>
+            <button id="confirm-plan" class="mini-btn" type="button">确认示例计划</button>
+          </div>
+        </section>
+
+        <section class="view" data-view="agents" role="tabpanel">
+          <div class="view-head">
+            <div>
+              <p class="view-kicker">THE WEAVE · SPECIALIZED AGENTS</p>
+              <h2>分工执行，但边界清晰。</h2>
+              <p>主 Agent 负责调度；专用 Agent 各守一段，结果回到人类审阅。</p>
+            </div>
+            <span class="demo-chip">Human-in-the-loop</span>
+          </div>
+          <div class="agent-grid">
+            <div class="agent-card">
+              <div class="agent-role"><strong>Scout · 检索</strong><span>RESEARCH</span></div>
+              <p>发现材料、抽取来源、记录缺口与失败。</p>
+              <ul class="agent-steps"><li class="done">定义检索范围</li><li class="done">抓取候选来源</li><li>复核来源质量</li></ul>
+            </div>
+            <div class="agent-card">
+              <div class="agent-role"><strong>Lens · 判断</strong><span>REVIEW</span></div>
+              <p>区分事实、推断、不确定与需要补做的实验。</p>
+              <ul class="agent-steps"><li class="done">拆分主张与证据</li><li>识别证据缺口</li><li>给出反例与替代解释</li></ul>
+            </div>
+            <div class="agent-card">
+              <div class="agent-role"><strong>Keeper · 记忆</strong><span>ARCHIVE</span></div>
+              <p>压缩连续性、保留来源，高风险写入必须等待确认。</p>
+              <ul class="agent-steps"><li class="done">记录已发生的事</li><li>提炼待确认记忆</li><li>准备明晨态势草稿</li></ul>
+            </div>
+          </div>
+          <div class="workflow-bar">
+            <p id="agent-status">当前 pass：已完成初始分工，下一步进入证据缺口复核。</p>
+            <button id="run-pass" class="mini-btn" type="button">运行下一轮示例 pass ↗</button>
+          </div>
+        </section>
+
+        <section class="view" data-view="decisions" role="tabpanel">
+          <div class="view-head">
+            <div>
+              <p class="view-kicker">DECISION QUEUE · HUMAN AUTHORITY</p>
+              <h2>把真正需要你判断的事留下。</h2>
+              <p>Agent 可以建议，但不能替你做不可逆决定。</p>
+            </div>
+            <span class="demo-chip">3 个示例判断</span>
+          </div>
+          <div class="decision-row" data-decision="d1">
+            <div><strong>是否把“证据判读失败案例”设为今日主线程？</strong><small>Scout 与 Lens 已完成初步拆分，等待确认。</small><span class="decision-state">待确认</span></div>
+            <div class="decision-actions"><button class="mini-btn" data-action="approve" type="button">确认</button><button class="mini-btn" data-action="hold" type="button">暂缓</button></div>
+          </div>
+          <div class="decision-row" data-decision="d2">
+            <div><strong>是否为示例实验补齐 B2 批次对照？</strong><small>当前样本表把缺失状态标为未知，没有强行判阴性。</small><span class="decision-state">待确认</span></div>
+            <div class="decision-actions"><button class="mini-btn" data-action="approve" type="button">确认</button><button class="mini-btn" data-action="hold" type="button">暂缓</button></div>
+          </div>
+          <div class="decision-row" data-decision="d3">
+            <div><strong>是否将这则方法反思写入长期记忆？</strong><small>先预览摘要与来源；仅在被明确批准后写入。</small><span class="decision-state">待确认</span></div>
+            <div class="decision-actions"><button class="mini-btn" data-action="approve" type="button">确认</button><button class="mini-btn" data-action="hold" type="button">暂缓</button></div>
+          </div>
+          <div id="audit-log" class="audit-log">审计日志：尚未做出示例决定。每次选择都会记录到今天的轨迹里。</div>
+        </section>
+
+        <section class="view" data-view="night" role="tabpanel">
+          <div class="view-head">
+            <div>
+              <p class="view-kicker">NIGHT CLOSEOUT · PREPARE TOMORROW</p>
+              <h2>今天收口，明天才能接上。</h2>
+              <p>夜间不是继续加班，而是把碎片合上、把明天准备好。</p>
+            </div>
+            <span class="demo-chip">示例收口</span>
+          </div>
+          <div class="night-grid">
+            <div class="night-card">
+              <span class="demo-chip">WHAT HAPPENED</span>
+              <h3>今日摘要</h3>
+              <ul><li>确认 1 条主线程与 2 个待判断事项。</li><li>保留 1 条证据缺口，未仓促下结论。</li><li>留下 2 条可回放的执行轨迹。</li></ul>
+            </div>
+            <div class="night-card">
+              <span class="demo-chip">MEMORY CANDIDATES</span>
+              <h3>待确认的长期记忆</h3>
+              <p>只在上面的“待你判断”中确认后才写入；Night Ops 只准备草稿与摘要，不静默提升权限。</p>
+              <button id="close-day" class="mini-btn" type="button">确认示例收口并生成明晨草稿</button>
+            </div>
+          </div>
+          <div class="audit-log" id="night-status">Night Ops：已准备 2 条明晨态势草稿，等待人工确认。</div>
+        </section>
+      </div>
+    </section>
+
+    <section class="layer-grid" aria-label="Kawen OS layers">
+      <div class="layer"><span>01 / CORE</span><h3>Kawen Core</h3><p>把命令、事件、投影与审批变成可回放的内核流程。</p></div>
+      <div class="layer"><span>02 / MEMORY</span><h3>The Archive</h3><p>长期目标、偏好与关键决策；人类主权优先于自动化。</p></div>
+      <div class="layer"><span>03 / AGENTS</span><h3>The Weave</h3><p>检索、判断、记忆各有职责，输出带来源和状态。</p></div>
+      <div class="layer"><span>04 / PROTOCOL</span><h3>The Protocol</h3><p>明确边界、审批点与高风险动作的默认暂停机制。</p></div>
+    </section>
+  </main>
+
+  <footer class="demo-footer">
+    <div class="wrap demo-footer-row">
+      <span>Kawen OS · Public-safe concept demo · Illustrative workspace only</span>
+      <span><a href="../">主页</a> · <a href="../bio4science/">Bio4Science</a> · <a href="../magicmirror/">MagicMirror</a> · <a href="../paper-evidence/">Paper Evidence</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = [...document.querySelectorAll(".side-tab")];
+    const views = [...document.querySelectorAll(".view")];
+    function setView(viewName) {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.view === viewName;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      views.forEach((view) => view.classList.toggle("active", view.dataset.view === viewName));
+    }
+    tabs.forEach((tab) => tab.addEventListener("click", () => setView(tab.dataset.view)));
+
+    let selectedCandidate = null;
+    document.querySelectorAll(".candidate").forEach((row) => {
+      row.querySelector(".mini-btn").addEventListener("click", () => {
+        selectedCandidate = row.dataset.candidate;
+        document.querySelectorAll(".candidate").forEach((item) => {
+          const selected = item === row;
+          item.classList.toggle("selected", selected);
+          item.querySelector(".mini-btn").textContent = selected ? "已选择" : "选为主线";
+          item.querySelector(".mini-btn").classList.toggle("active", selected);
+        });
+        const name = row.querySelector("strong").textContent;
+        document.querySelector("#morning-status").innerHTML = `今日主线程：<strong>${name}</strong> · 等待确认`;
+      });
+    });
+    document.querySelector("#confirm-plan").addEventListener("click", () => {
+      if (!selectedCandidate) {
+        document.querySelector("#morning-status").innerHTML = "今日主线程：<strong>请先选择一个候选</strong>";
+        return;
+      }
+      const name = document.querySelector(`.candidate[data-candidate="${selectedCandidate}"] strong`).textContent;
+      document.querySelector("#morning-status").innerHTML = `今日主线程：<strong>已确认 · ${name}</strong>`;
+    });
+
+    let pass = 0;
+    const passTexts = [
+      "当前 pass：已完成初始分工，下一步进入证据缺口复核。",
+      "当前 pass：Scout 与 Lens 已补齐来源检查；1 个缺口保持打开，等待人工确认。",
+      "当前 pass：Keeper 已准备记忆候选与明晨草稿；没有执行任何高风险写入。"
+    ];
+    document.querySelector("#run-pass").addEventListener("click", () => {
+      pass = Math.min(2, pass + 1);
+      document.querySelector("#agent-status").textContent = passTexts[pass];
+      document.querySelectorAll(".agent-card").forEach((card, index) => {
+        const steps = [...card.querySelectorAll(".agent-steps li")];
+        const doneCount = Math.min(steps.length, index === 0 ? 2 + pass : index === 1 ? 1 + pass : 1 + pass);
+        steps.forEach((step, stepIndex) => step.classList.toggle("done", stepIndex < doneCount));
+      });
+    });
+
+    const auditLog = document.querySelector("#audit-log");
+    let auditLines = [];
+    document.querySelectorAll(".decision-row").forEach((row) => {
+      row.querySelectorAll("button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const action = button.dataset.action;
+          const label = action === "approve" ? "已确认" : "暂缓";
+          const state = row.querySelector(".decision-state");
+          state.textContent = label;
+          state.className = "decision-state " + (action === "approve" ? "approved" : "held");
+          auditLines.push(`D${row.dataset.decision.slice(1)} ${label}`);
+          auditLog.textContent = "审计日志：" + auditLines.join(" · ") + " · 人类决策已记录。";
+        });
+      });
+    });
+    document.querySelector("#close-day").addEventListener("click", () => {
+      document.querySelector("#night-status").textContent = "Night Ops：示例收口已确认。明晨草稿已准备好，等待下一次人工开始。";
+    });
+  </script>
+</body>
+</html>
